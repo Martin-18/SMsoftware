@@ -56,3 +56,9 @@ test('the cybersecurity page hides services added from the admin while it is com
 
     $response->assertOk()->assertDontSee($securityService->title);
 });
+
+test('the privacy policy explains the anonymous statistics', function () {
+    $response = $this->get(route('privacy'));
+
+    $response->assertOk()->assertSee('estadísticas anónimas');
+});

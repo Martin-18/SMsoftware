@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminContactController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminStatsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SiteEventController;
@@ -37,4 +38,7 @@ Route::middleware(['admin'])->group(function () {
     Route::get('/admin/contacts', [AdminContactController::class, 'index'])->name('admin.contacts');
     Route::get('/admin/contacts/{contact}', [AdminContactController::class, 'show'])->name('admin.contacts.show');
     Route::delete('/admin/contacts/{contact}', [AdminContactController::class, 'destroy'])->name('admin.contacts.destroy');
+
+    // Estadísticas
+    Route::get('/admin/estadisticas', [AdminStatsController::class, 'index'])->name('admin.stats');
 });

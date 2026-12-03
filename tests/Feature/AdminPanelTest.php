@@ -14,6 +14,7 @@ test('guests are redirected to the admin login', function (string $routeName) {
 })->with([
     'servicios' => 'admin.services',
     'mensajes' => 'admin.contacts',
+    'estadísticas' => 'admin.stats',
 ]);
 
 test('the admin can log in with the correct password', function () {

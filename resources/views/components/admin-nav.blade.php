@@ -9,6 +9,10 @@
            class="{{ request()->routeIs('admin.contacts*') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
             Mensajes
         </a>
+        <a href="{{ route('admin.stats') }}"
+           class="{{ request()->routeIs('admin.stats') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
+            Estadísticas
+        </a>
     </div>
 
     <form action="{{ route('admin.logout') }}" method="POST">

@@ -4,16 +4,20 @@ use App\Http\Controllers\AdminContactController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Middleware\RecordPageVisit;
 use Illuminate\Support\Facades\Route;
 
-// ─── Rutas públicas
-Route::get('/', fn () => view('main'))->name('home');
-Route::get('/diseno', [ServiceController::class, 'design'])->name('design');
-Route::get('/ciberseguridad', [ServiceController::class, 'cybersecurity'])->name('cybersecurity');
-Route::get('/servicios-tecnicos', [ServiceController::class, 'technicalServices'])->name('technical.services');
-Route::get('/contacto', [ContactController::class, 'show'])->name('contact');
+// ─── Rutas públicas (cada visita se cuenta de forma anónima)
+Route::middleware(RecordPageVisit::class)->group(function () {
+    Route::get('/', fn () => view('main'))->name('home');
+    Route::get('/diseno', [ServiceController::class, 'design'])->name('design');
+    Route::get('/ciberseguridad', [ServiceController::class, 'cybersecurity'])->name('cybersecurity');
+    Route::get('/servicios-tecnicos', [ServiceController::class, 'technicalServices'])->name('technical.services');
+    Route::get('/contacto', [ContactController::class, 'show'])->name('contact');
+    Route::view('/politica-de-datos', 'privacy')->name('privacy');
+});
+
 Route::post('/contacto', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
-Route::view('/politica-de-datos', 'privacy')->name('privacy');
 
 // ─── Auth admin
 Route::get('/admin', [AdminController::class, 'showLoginForm'])->name('admin.login');

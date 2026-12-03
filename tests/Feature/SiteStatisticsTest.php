@@ -82,3 +82,74 @@ test('different visitors get different codes', function () {
     [$first, $second] = SiteEvent::orderBy('id')->pluck('visitor_hash')->all();
     expect($first)->not->toBe($second);
 });
+
+test('a whatsapp click is recorded with the page it came from', function () {
+    $response = $this->post(route('site-events.store'), ['type' => 'whatsapp', 'path' => '/diseno']);
+
+    $response->assertNoContent();
+    expect(SiteEvent::sole())
+        ->type->toBe(SiteEvent::TYPE_WHATSAPP)
+        ->path->toBe('/diseno')
+        ->label->toBeNull();
+});
+
+test('an avisame click is recorded with the plan name', function () {
+    $response = $this->post(route('site-events.store'), [
+        'type' => 'avisame',
+        'path' => '/ciberseguridad',
+        'label' => 'Defensa Proactiva',
+    ]);
+
+    $response->assertNoContent();
+    expect(SiteEvent::sole())
+        ->type->toBe(SiteEvent::TYPE_AVISAME)
+        ->label->toBe('Defensa Proactiva');
+});
+
+test('invalid click events are rejected', function (array $payload) {
+    $response = $this->postJson(route('site-events.store'), $payload);
+
+    $response->assertUnprocessable();
+    expect(SiteEvent::count())->toBe(0);
+})->with([
+    'tipo visita' => [['type' => 'visit', 'path' => '/']],
+    'tipo desconocido' => [['type' => 'otro', 'path' => '/']],
+    'sin tipo' => [['path' => '/']],
+    'ruta sin barra inicial' => [['type' => 'whatsapp', 'path' => 'diseno']],
+    'ruta con html' => [['type' => 'whatsapp', 'path' => '/<script>alert(1)</script>']],
+    'ruta muy larga' => [['type' => 'whatsapp', 'path' => '/'.str_repeat('a', 255)]],
+    'etiqueta muy larga' => [['type' => 'avisame', 'path' => '/ciberseguridad', 'label' => str_repeat('a', 101)]],
+]);
+
+test('clicks from bots are not recorded', function () {
+    $response = $this->withHeader('User-Agent', 'curl/8.4.0')
+        ->post(route('site-events.store'), ['type' => 'whatsapp', 'path' => '/']);
+
+    $response->assertNoContent();
+    expect(SiteEvent::count())->toBe(0);
+});
+
+test('clicks from the admin are not recorded', function () {
+    $response = $this->withSession(['admin_logged_in' => true])
+        ->post(route('site-events.store'), ['type' => 'whatsapp', 'path' => '/']);
+
+    $response->assertNoContent();
+    expect(SiteEvent::count())->toBe(0);
+});
+
+test('public pages send whatsapp clicks to the statistics endpoint', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('<meta name="csrf-token"', false)
+        ->assertSee('/estadisticas/evento', false);
+});
+
+test('the cybersecurity notify buttons are tracked with their plan name', function () {
+    $response = $this->get(route('cybersecurity'));
+
+    $response->assertOk()
+        ->assertSee('data-track="avisame" data-label="Escudo Esencial"', false)
+        ->assertSee('data-track="avisame" data-label="Defensa Proactiva"', false)
+        ->assertSee('data-track="avisame" data-label="Blindaje Total"', false);
+});

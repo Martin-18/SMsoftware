@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="SMsoftware — Diseño Web y Ciberseguridad para empresas del Quindío, Colombia.">
 
     <title>@yield('title', 'SMsoftware | Diseño Web & Ciberseguridad')</title>
@@ -46,6 +47,28 @@
 
     {{-- WhatsApp Widget --}}
     <x-whatsapp-widget />
+
+    {{-- Estadísticas anónimas: cuenta los clics en WhatsApp y en "Avísame" (sin cookies) --}}
+    <script>
+        document.addEventListener('click', function (event) {
+            const link = event.target.closest('a[href^="https://wa.me/"]');
+
+            if (!link || !navigator.sendBeacon) {
+                return;
+            }
+
+            const data = new FormData();
+            data.append('_token', document.querySelector('meta[name="csrf-token"]').content);
+            data.append('type', link.dataset.track || 'whatsapp');
+            data.append('path', window.location.pathname);
+
+            if (link.dataset.label) {
+                data.append('label', link.dataset.label);
+            }
+
+            navigator.sendBeacon('{{ route('site-events.store', [], false) }}', data);
+        });
+    </script>
 
     @stack('scripts')
 </body>

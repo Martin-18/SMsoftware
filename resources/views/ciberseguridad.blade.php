@@ -34,6 +34,7 @@
                 <li>✅ Certificado SSL activo</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20quiero%20ser%20de%20los%20primeros%20en%20el%20plan%20Escudo%20Esencial%20de%20Ciberseguridad"
+               data-track="avisame" data-label="Escudo Esencial"
                class="block text-center bg-slate-700 text-white py-3 rounded-lg font-semibold hover:bg-slate-600 transition">
                 Avísame cuando esté listo 🔔
             </a>
@@ -52,6 +53,7 @@
                 <li>📞 Soporte técnico prioritario</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20quiero%20ser%20de%20los%20primeros%20en%20el%20plan%20Defensa%20Proactiva%20de%20Ciberseguridad"
+               data-track="avisame" data-label="Defensa Proactiva"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
                 Avísame cuando esté listo 🔔
             </a>
@@ -70,6 +72,7 @@
                 <li>🎓 Capacitación al personal</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20quiero%20ser%20de%20los%20primeros%20en%20el%20plan%20Blindaje%20Total%20de%20Ciberseguridad"
+               data-track="avisame" data-label="Blindaje Total"
                class="block text-center bg-slate-700 text-white py-3 rounded-lg font-semibold hover:bg-slate-600 transition">
                 Avísame cuando esté listo 🔔
             </a>

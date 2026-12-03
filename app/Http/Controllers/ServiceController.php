@@ -19,11 +19,12 @@ class ServiceController extends Controller
         return view('design', compact('services'));
     }
 
+    /**
+     * Ciberseguridad está en "próximamente": no muestra servicios del admin.
+     */
     public function cybersecurity(): View
     {
-        $services = Service::where('category', 'ciberseguridad')->latest()->get();
-
-        return view('ciberseguridad', compact('services'));
+        return view('ciberseguridad');
     }
 
     public function technicalServices(): View

@@ -19,7 +19,7 @@
         {{-- Plan Básico --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
             <h3 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h3>
-            <p class="text-3xl font-black text-blue-600 my-4">$450.000 COP</p>
+            <p class="text-3xl font-black text-blue-600 my-4">$449.000 COP</p>
             <p class="text-sm text-slate-400 mb-6">Ideal para emprendedores y marcas personales.</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Diseño web personalizado (1 a 3 secciones)</li>
@@ -27,7 +27,7 @@
                 <li>✅ Integración con redes sociales</li>
                 <li>✅ Botón de contacto directo</li>
                 <li>✅ Pago inicial de dominio y hosting</li>
-                <li>✅ Entrega en 10 días hábiles</li>
+                <li>✅ Entrega en 2 a 3 días</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20Plan%20Básico%20de%20Diseño"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
@@ -39,7 +39,7 @@
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border-2 border-blue-600 relative">
             <span class="absolute top-0 right-0 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">POPULAR</span>
             <h3 class="text-xl font-bold text-white">PLAN INTERMEDIO – "Crecimiento Digital"</h3>
-            <p class="text-3xl font-black text-blue-600 my-4">$800.000 COP</p>
+            <p class="text-3xl font-black text-blue-600 my-4">$799.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Básico</li>
                 <li>✅ Diseño web profesional (hasta 5 secciones)</li>
@@ -49,7 +49,7 @@
                 <li>✅ Integración con base de datos</li>
                 <li>✅ Panel de administrador para gestionar contenido</li>
                 <li>✅ Panel de estadísticas (visitas, productos)</li>
-                <li>✅ Entrega en 15 días hábiles</li>
+                <li>✅ Entrega en 3 a 4 días</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20Plan%20Intermedio%20de%20Diseño"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
@@ -60,7 +60,7 @@
         {{-- Plan Premium --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
             <h3 class="text-xl font-bold text-white">PLAN PREMIUM – "Presencia Profesional"</h3>
-            <p class="text-3xl font-black text-blue-600 my-4">$1.200.000 COP</p>
+            <p class="text-3xl font-black text-blue-600 my-4">$1.199.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Intermedio</li>
                 <li>✅ Diseño avanzado (hasta 7+ secciones)</li>
@@ -68,7 +68,7 @@
                 <li>✅ Integración con Google Maps y horario</li>
                 <li>✅ Optimización SEO básica</li>
                 <li>✅ Formulario de contacto con envío automático</li>
-                <li>✅ Entrega en 20 días hábiles</li>
+                <li>✅ Entrega en 4 a 5 días</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20Plan%20Premium%20de%20Diseño"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">

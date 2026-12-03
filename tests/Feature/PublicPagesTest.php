@@ -38,3 +38,21 @@ test('category pages only show services from their category', function () {
         ->assertSee($designService->title)
         ->assertDontSee($securityService->title);
 });
+
+test('the cybersecurity page announces its plans as coming soon', function () {
+    $response = $this->get(route('cybersecurity'));
+
+    $response->assertOk()
+        ->assertSee('Muy pronto')
+        ->assertSee('PRÓXIMAMENTE')
+        ->assertSee('Avísame cuando esté listo')
+        ->assertDontSee('Seleccionar Plan');
+});
+
+test('the cybersecurity page hides services added from the admin while it is coming soon', function () {
+    $securityService = Service::factory()->create(['category' => 'ciberseguridad', 'title' => 'Auditoría de red']);
+
+    $response = $this->get(route('cybersecurity'));
+
+    $response->assertOk()->assertDontSee($securityService->title);
+});

@@ -23,12 +23,15 @@
                 💻
             </div>
             <h3 class="text-xl font-bold text-white mb-2">Instalación de Programas</h3>
-            <p class="text-sm text-slate-400 mb-6">Instalación profesional de software y herramientas.</p>
+            <p class="text-sm text-slate-400 mb-4">Instalación profesional de software y herramientas.</p>
+            <p class="text-3xl font-black text-blue-600">$40.000 COP</p>
+            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>📦 Instalación de Office y suites ofimáticas</li>
                 <li>🎨 Software de diseño y edición</li>
                 <li>🛡️ Antivirus y seguridad</li>
                 <li>⚙️ Configuración personalizada</li>
+                <li>⏱️ Listo el mismo día</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Instalación%20de%20Programas"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
@@ -43,12 +46,15 @@
                 🔄
             </div>
             <h3 class="text-xl font-bold text-white mb-2">Actualización de Software</h3>
-            <p class="text-sm text-slate-400 mb-6">Mantén tu equipo al día con las últimas versiones.</p>
+            <p class="text-sm text-slate-400 mb-4">Mantén tu equipo al día con las últimas versiones.</p>
+            <p class="text-3xl font-black text-blue-600">$20.000 COP</p>
+            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>🌐 Actualización de Windows y drivers</li>
                 <li>📱 Actualización de aplicaciones</li>
                 <li>🔧 Optimización de rendimiento</li>
                 <li>📋 Reporte de actualizaciones</li>
+                <li>⏱️ Listo el mismo día</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Actualización%20de%20Software"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
@@ -62,12 +68,15 @@
                 🔧
             </div>
             <h3 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h3>
-            <p class="text-sm text-slate-400 mb-6">Mantenimiento preventivo y correctivo de computadores.</p>
+            <p class="text-sm text-slate-400 mb-4">Mantenimiento preventivo y correctivo de computadores.</p>
+            <p class="text-3xl font-black text-blue-600">$100.000 COP</p>
+            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>🧹 Limpieza física de hardware</li>
                 <li>🔍 Diagnóstico de problemas</li>
                 <li>⚡ Optimización de sistema</li>
                 <li>💾 Recuperación de datos</li>
+                <li>⏱️ 24 a 48 horas</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Mantenimiento%20de%20Equipos"
                class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">

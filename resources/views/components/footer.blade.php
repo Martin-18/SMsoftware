@@ -30,8 +30,8 @@
                 <h4 class="text-slate-100 font-semibold mb-4 text-sm uppercase tracking-wider">Contacto</h4>
                 <ul class="space-y-2 text-sm">
                     <li>
-                        <a href="mailto:contacto@smsoftware.co" class="hover:text-slate-200 transition">
-                            contacto@smsoftware.co
+                        <a href="mailto:contacto@smsoftware.lat" class="hover:text-slate-200 transition">
+                            contacto@smsoftware.lat
                         </a>
                     </li>
                     <li>

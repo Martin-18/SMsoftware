@@ -16,7 +16,7 @@ test('opening a public page records an anonymous visit', function () {
         ->visitor_hash->toHaveLength(64);
 });
 
-test('visits record where the visitor came from', function (string $referer, string $source) {
+test('visits record where the visitor came from', function (string $referer, ?string $source) {
     $this->withHeader('Referer', $referer)->get(route('home'));
 
     expect(SiteEvent::sole()->source)->toBe($source);
@@ -27,9 +27,24 @@ test('visits record where the visitor came from', function (string $referer, str
     'enlace wa.me' => ['https://wa.me/', 'whatsapp'],
     'instagram' => ['https://l.instagram.com/', 'instagram'],
     'facebook' => ['https://m.facebook.com/', 'facebook'],
-    'el mismo sitio' => ['http://localhost/diseno', 'directo'],
+    'navegando dentro del sitio' => ['http://localhost/diseno', null],
     'otro sitio' => ['https://otro-sitio.com/', 'otro'],
 ]);
+
+test('visits without a referrer are recorded as direct', function () {
+    $this->get(route('home'));
+
+    expect(SiteEvent::sole()->source)->toBe('directo');
+});
+
+test('the visitor code cannot be recomputed from the visitor ip and the app key', function () {
+    $this->travelTo('2026-12-02 15:00:00');
+
+    $this->withServerVariables(['REMOTE_ADDR' => '10.0.0.7'])->get(route('home'));
+
+    $guessable = hash_hmac('sha256', '10.0.0.7|Symfony|2026-12-02', (string) config('app.key'));
+    expect(SiteEvent::sole()->visitor_hash)->toHaveLength(64)->not->toBe($guessable);
+});
 
 test('visits from phones are recorded as mobile', function () {
     $this->withHeader('User-Agent', IPHONE_USER_AGENT)->get(route('home'));

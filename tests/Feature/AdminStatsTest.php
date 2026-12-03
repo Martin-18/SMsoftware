@@ -74,3 +74,17 @@ test('the admin menu links to the statistics page', function () {
 
     $response->assertOk()->assertSee(route('admin.stats'), false);
 });
+
+test('the stats page counts in the database without loading every event', function () {
+    SiteEvent::factory()->count(5)->create();
+    SiteEvent::factory()->whatsapp('/diseno')->count(2)->create();
+    $loadedModels = 0;
+    SiteEvent::retrieved(function () use (&$loadedModels): void {
+        $loadedModels++;
+    });
+
+    $response = $this->withSession(['admin_logged_in' => true])->get(route('admin.stats'));
+
+    $response->assertOk()->assertViewHas('totals', ['visits' => 5, 'visitors' => 5, 'whatsapp' => 2, 'avisame' => 0]);
+    expect($loadedModels)->toBe(0);
+});

@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
@@ -67,14 +68,20 @@ class VisitorContext
     }
 
     /**
-     * @return 'directo'|'google'|'whatsapp'|'instagram'|'facebook'|'otro'
+     * Cómo entró el visitante al sitio; null cuando navega de una página propia a otra.
+     *
+     * @return 'directo'|'google'|'whatsapp'|'instagram'|'facebook'|'otro'|null
      */
-    public function source(): string
+    public function source(): ?string
     {
         $refererHost = Str::lower((string) parse_url((string) $this->request->headers->get('referer'), PHP_URL_HOST));
 
-        if ($refererHost === '' || $refererHost === Str::lower($this->request->getHost())) {
+        if ($refererHost === '') {
             return 'directo';
+        }
+
+        if ($refererHost === Str::lower($this->request->getHost())) {
+            return null;
         }
 
         foreach (self::SOURCES as $source => $hostFragments) {
@@ -87,17 +94,22 @@ class VisitorContext
     }
 
     /**
-     * Código irreversible que identifica al mismo visitante solo durante un día de Bogotá.
+     * Código que identifica al mismo visitante solo durante un día de Bogotá.
+     *
+     * Usa una sal aleatoria por día que se descarta a los dos días: después nadie,
+     * ni siquiera con la llave de la aplicación, puede relacionar el código con una IP.
      */
     public function visitorHash(): string
     {
         $day = now(self::TIMEZONE)->toDateString();
 
-        return hash_hmac(
-            'sha256',
-            $this->request->ip().'|'.$this->request->userAgent().'|'.$day,
-            (string) config('app.key'),
+        $dailySalt = Cache::remember(
+            'site-stats:visitor-salt:'.$day,
+            now()->addDays(2),
+            fn (): string => Str::random(40),
         );
+
+        return hash('sha256', $dailySalt.'|'.$this->request->ip().'|'.$this->request->userAgent());
     }
 
     private function userAgent(): string

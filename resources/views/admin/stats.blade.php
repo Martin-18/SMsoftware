@@ -12,7 +12,7 @@
         '/politica-de-datos' => 'Política de datos',
     ];
     $sourceNames = [
-        'directo' => 'Directo (escribieron la dirección)',
+        'directo' => 'Directo o desde una app',
         'google' => 'Google',
         'whatsapp' => 'WhatsApp',
         'instagram' => 'Instagram',
@@ -93,7 +93,8 @@
 
         {{-- De dónde llegan --}}
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <h2 class="text-lg font-bold text-white mb-4">De dónde llegan</h2>
+            <h2 class="text-lg font-bold text-white">De dónde llegan</h2>
+            <p class="text-xs text-slate-500 mb-4">Cómo entró cada persona al sitio (no cuenta su navegación entre páginas).</p>
             @forelse($sources as $source => $count)
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0 text-sm">
                     <span class="text-slate-300">{{ $sourceNames[$source] ?? $source }}</span>

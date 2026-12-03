@@ -51,10 +51,10 @@
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">6. Conservación y cookies</h2>
             <p>Guardamos tus datos mientras sean necesarios para atender tu solicitud o la relación comercial; después los eliminamos. Este sitio solo usa las cookies técnicas necesarias para que el formulario funcione de forma segura.</p>
-            <p>También llevamos estadísticas anónimas de visitas: qué páginas se ven, de qué sitio llegas, si usas celular o computador y los clics en los botones de WhatsApp. No usamos cookies para esto ni guardamos tu dirección IP o datos que te identifiquen.</p>
+            <p>También llevamos estadísticas anónimas de visitas: qué páginas se ven, de qué sitio llegas, si usas celular o computador y los clics en los botones de WhatsApp. No usamos cookies para esto ni guardamos tu dirección IP: para contar visitantes usamos un código diario generado al azar que se descarta a los dos días, así que no permite identificarte.</p>
         </section>
 
-        <p class="text-sm text-slate-500">Vigente desde el 4 de noviembre de 2026.</p>
+        <p class="text-sm text-slate-500">Vigente desde el 2 de diciembre de 2026.</p>
     </div>
 </div>
 @endsection

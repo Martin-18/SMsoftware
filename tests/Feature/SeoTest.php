@@ -142,3 +142,25 @@ test('robots txt tells search engines where the sitemap is', function () {
     expect(file_get_contents(public_path('robots.txt')))
         ->toContain('Sitemap: https://smsoftware.lat/sitemap.xml');
 });
+
+test('the site has a real favicon and sharing image', function (string $file, int $width, int $height) {
+    [$actualWidth, $actualHeight] = getimagesize(public_path($file));
+
+    expect([$actualWidth, $actualHeight])->toBe([$width, $height]);
+})->with([
+    'imagen para compartir' => ['images/og-smsoftware.png', 1200, 630],
+    'ícono para iPhone' => ['apple-touch-icon.png', 180, 180],
+    'ícono Android grande' => ['icon-512.png', 512, 512],
+    'favicon' => ['favicon.ico', 48, 48],
+]);
+
+test('pages link the icons and the web manifest', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('<link rel="icon" href="/favicon.ico" sizes="48x48">', false)
+        ->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', false)
+        ->assertSee('<link rel="manifest" href="/site.webmanifest">', false);
+    expect(json_decode(file_get_contents(public_path('site.webmanifest')), true))
+        ->name->toBe('SMsoftware');
+});

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\NoIndexPrivatePages;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -20,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             SecurityHeaders::class,
         ]);
+
+        // Global para alcanzar también /up, que Laravel registra fuera del grupo web.
+        $middleware->append(NoIndexPrivatePages::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

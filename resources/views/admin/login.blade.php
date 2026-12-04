@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('title', 'Acceso al panel | SMsoftware')
+
 @section('content')
 <div class="container mx-auto px-6 py-20 flex justify-center">
     <div class="w-full max-w-md bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800">

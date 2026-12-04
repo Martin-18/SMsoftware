@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Política de tratamiento de datos | SMsoftware')
+@section('description', 'Política de tratamiento de datos personales de SMsoftware según la Ley 1581 de 2012: qué datos recogemos, para qué los usamos y cómo ejercer tus derechos.')
 
 @section('content')
 {{-- Texto base de la política (Ley 1581 de 2012 y Decreto 1377 de 2013). Completar con NIT y nombre legal cuando exista. --}}

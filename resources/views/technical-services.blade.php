@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Servicios Técnicos | SMsoftware')
+@section('title', 'Mantenimiento de computadores a domicilio en Armenia | SMsoftware')
+@section('description', 'Mantenimiento de computadores y portátiles a domicilio en Armenia, Quindío: instalación de programas, formateo y actualización de software desde $20.000.')
 
 @section('content')
 <div class="container mx-auto px-6 py-12">

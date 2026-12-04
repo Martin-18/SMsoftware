@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Blindaje y Ciberseguridad | SMsoftware')
+@section('title', 'Ciberseguridad para negocios (muy pronto) | SMsoftware')
+@section('description', 'Muy pronto: planes de ciberseguridad para negocios en Colombia con escaneo de vulnerabilidades, firewall, copias de seguridad y respuesta a incidentes.')
 
 @section('content')
 <div class="container mx-auto px-6 py-12">

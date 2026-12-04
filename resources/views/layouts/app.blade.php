@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="SMsoftware — Diseño Web y Ciberseguridad para empresas del Quindío, Colombia.">
 
-    <title>@yield('title', 'SMsoftware | Diseño Web & Ciberseguridad')</title>
+    @php
+        $seoTitle = trim($__env->yieldContent('title')) ?: 'Páginas web desde $449.000 y soporte técnico | SMsoftware';
+        $seoDescription = trim($__env->yieldContent('description')) ?: 'Diseñamos páginas web profesionales desde $449.000 para negocios de toda Colombia, 100 % remoto. Soporte técnico y mantenimiento de computadores en Armenia.';
+    @endphp
+
+    <title>{{ $seoTitle }}</title>
+    <x-seo-meta :title="$seoTitle" :description="$seoDescription" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 

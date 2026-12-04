@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Diseño Web Profesional | SMsoftware')
+@section('title', 'Diseño de páginas web económicas en Colombia | SMsoftware')
+@section('description', 'Páginas web económicas para emprendedores y negocios en toda Colombia: planes desde $449.000 con entrega en pocos días. Mucho más barato que el mercado.')
 
 @section('content')
 <div class="container mx-auto px-6 py-12">

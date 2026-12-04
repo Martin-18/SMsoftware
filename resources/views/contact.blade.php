@@ -7,8 +7,8 @@
 <div class="container mx-auto px-6 py-16 max-w-2xl">
 
     <div class="text-center mb-12">
-        <h1 class="text-4xl font-bold text-white mb-4">Contáctanos</h1>
-        <p class="text-slate-400 text-lg">Cuéntanos tu proyecto y te respondemos en menos de 24 horas.</p>
+        <h1 class="text-4xl font-bold text-white mb-4">Cotiza tu página web</h1>
+        <p class="text-slate-400 text-lg">Cuéntanos qué página web o servicio técnico necesitas y te respondemos en menos de 24 horas. Atendemos clientes en toda Colombia.</p>
     </div>
 
     @if(session('success'))

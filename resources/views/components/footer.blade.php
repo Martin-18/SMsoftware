@@ -9,8 +9,8 @@
                     SM<span class="text-blue-500">software</span>
                 </a>
                 <p class="mt-4 text-sm leading-relaxed text-slate-500">
-                    Soluciones digitales para empresas del Eje Cafetero.<br>
-                    Armenia, Quindío — Colombia.
+                    Páginas web para negocios de toda Colombia, 100 % remoto.<br>
+                    Soporte técnico a domicilio en Armenia, Quindío.
                 </p>
             </div>
 

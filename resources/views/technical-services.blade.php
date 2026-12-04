@@ -8,10 +8,10 @@
 
     {{-- Intro --}}
     <section class="mb-16 text-center">
-        <h1 class="text-4xl font-bold mb-6 text-white">Servicios Técnicos</h1>
+        <h1 class="text-4xl font-bold mb-6 text-white">Mantenimiento de computadores a domicilio en Armenia</h1>
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-            Instalación de programas, actualización de software y mantenimiento de equipos.
-            Tu equipo funcionando como nuevo.
+            Instalación de programas, formateo, actualización de software y mantenimiento de computadores y portátiles.
+            Vamos hasta tu casa u oficina en Armenia, Quindío, y dejamos tu equipo funcionando como nuevo.
         </p>
     </section>
 
@@ -31,6 +31,7 @@
                 <li>📦 Instalación de Office y suites ofimáticas</li>
                 <li>🎨 Software de diseño y edición</li>
                 <li>🛡️ Antivirus y seguridad</li>
+                <li>💿 Formateo e instalación de Windows</li>
                 <li>⚙️ Configuración personalizada</li>
                 <li>⏱️ Listo el mismo día</li>
             </ul>

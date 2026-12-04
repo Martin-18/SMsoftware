@@ -8,11 +8,22 @@
 
     {{-- Intro --}}
     <section class="mb-16 text-center">
-        <h1 class="text-4xl font-bold mb-6 text-white">Diseño Web Profesional</h1>
+        <h1 class="text-4xl font-bold mb-6 text-white">Diseño de páginas web económicas</h1>
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-            Impulsamos tu marca con sitios web administrables, optimizados y adaptables.
-            Creamos experiencias digitales que conectan.
+            Creamos tu página web profesional, administrable y adaptada al celular, sin importar en qué ciudad de Colombia estés:
+            trabajamos 100 % de forma remota.
         </p>
+    </section>
+
+    {{-- Comparación de precios con el mercado --}}
+    <section class="max-w-3xl mx-auto mb-16 bg-blue-950/40 border border-blue-800/60 rounded-2xl p-6 md:p-8 text-center">
+        <h2 class="text-2xl font-bold text-white mb-3">💰 Mucho más barato que la competencia</h2>
+        <p class="text-slate-300 leading-relaxed">
+            En Colombia, una página web suele costar entre <strong class="text-white">$1.800.000 y $7.500.000</strong>.
+            Con SMsoftware tu página web profesional empieza en <strong class="text-blue-400">$449.000</strong>:
+            precios demasiado asequibles, pensados para emprendedores y negocios que están creciendo.
+        </p>
+        <p class="text-xs text-slate-400 mt-3">Rangos de referencia de guías de precios del mercado colombiano en 2026.</p>
     </section>
 
     {{-- Planes --}}

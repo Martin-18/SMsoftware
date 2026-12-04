@@ -192,3 +192,13 @@ test('home page service links say where they lead', function () {
         ->assertSee('Ver planes de ciberseguridad →')
         ->assertSee('Ver servicios técnicos →');
 });
+
+test('team photos are light webp images with fixed size', function () {
+    $response = $this->get(route('home'));
+
+    foreach (['martin', 'samuel'] as $person) {
+        $file = public_path("images/team/{$person}-smsoftware.webp");
+        expect(filesize($file))->toBeLessThan(30 * 1024);
+        $response->assertSee("images/team/{$person}-smsoftware.webp\" width=\"112\" height=\"112\" loading=\"lazy\"", false);
+    }
+});

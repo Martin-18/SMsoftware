@@ -65,3 +65,58 @@ test('public pages show a preview when shared', function () {
         ->assertSee('<meta name="twitter:card" content="summary_large_image">', false)
         ->assertSee('<meta property="og:description"', false);
 });
+
+/**
+ * Datos estructurados (JSON-LD) de una página, ya decodificados.
+ *
+ * @return list<array<string, mixed>>
+ */
+function structuredDataItems(string $html): array
+{
+    preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $blocks);
+
+    return collect($blocks[1])
+        ->map(fn (string $json): array => json_decode($json, true, flags: JSON_THROW_ON_ERROR))
+        ->flatMap(fn (array $data): array => $data['@graph'] ?? [$data])
+        ->all();
+}
+
+test('the site describes the company to search engines without an address', function () {
+    config(['app.url' => 'https://smsoftware.lat']);
+
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    $organization = collect(structuredDataItems($html))->firstWhere('@type', 'Organization');
+    expect($organization)
+        ->name->toBe('SMsoftware')
+        ->url->toBe('https://smsoftware.lat/')
+        ->and($organization['areaServed']['name'])->toBe('Colombia')
+        ->and($html)->not->toContain('"address"');
+});
+
+test('the design page lists its plans with prices in pesos', function () {
+    $html = $this->get(route('design'))->assertOk()->getContent();
+
+    $service = collect(structuredDataItems($html))->firstWhere('@type', 'Service');
+    $offers = collect($service['offers']['itemListElement']);
+    expect($offers->pluck('price')->all())->toBe(['449000', '799000', '1199000'])
+        ->and($offers->pluck('priceCurrency')->unique()->all())->toBe(['COP']);
+});
+
+test('the technical services page says it serves Armenia', function () {
+    $html = $this->get(route('technical.services'))->assertOk()->getContent();
+
+    $service = collect(structuredDataItems($html))->firstWhere('@type', 'Service');
+    expect($service['areaServed']['name'])->toBe('Armenia')
+        ->and(collect($service['offers']['itemListElement'])->pluck('price')->all())->toBe(['40000', '20000', '100000']);
+});
+
+test('subpages tell search engines where they are in the site', function () {
+    config(['app.url' => 'https://smsoftware.lat']);
+
+    $html = $this->get(route('technical.services'))->assertOk()->getContent();
+
+    $breadcrumb = collect(structuredDataItems($html))->firstWhere('@type', 'BreadcrumbList');
+    expect(collect($breadcrumb['itemListElement'])->pluck('item')->all())
+        ->toBe(['https://smsoftware.lat/', 'https://smsoftware.lat/servicios-tecnicos']);
+});

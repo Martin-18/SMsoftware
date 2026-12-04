@@ -12,6 +12,8 @@
 
     <title>{{ $seoTitle }}</title>
     <x-seo-meta :title="$seoTitle" :description="$seoDescription" />
+    <x-structured-data />
+    @stack('structured-data')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 

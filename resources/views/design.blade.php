@@ -3,6 +3,14 @@
 @section('title', 'Diseño de páginas web económicas en Colombia | SMsoftware')
 @section('description', 'Páginas web económicas para emprendedores y negocios en toda Colombia: planes desde $449.000 con entrega en pocos días. Mucho más barato que el mercado.')
 
+@push('structured-data')
+    <x-service-schema
+        name="Diseño de páginas web"
+        description="Páginas web profesionales y económicas para emprendedores y negocios de toda Colombia, con trabajo 100 % remoto."
+        :area="['@type' => 'Country', 'name' => 'Colombia']"
+        :offers="['Plan Básico – Presencia Web' => 449000, 'Plan Intermedio – Crecimiento Digital' => 799000, 'Plan Premium – Presencia Profesional' => 1199000]" />
+@endpush
+
 @section('content')
 <div class="container mx-auto px-6 py-12">
 

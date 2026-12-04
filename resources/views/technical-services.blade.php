@@ -3,6 +3,14 @@
 @section('title', 'Mantenimiento de computadores a domicilio en Armenia | SMsoftware')
 @section('description', 'Mantenimiento de computadores y portátiles a domicilio en Armenia, Quindío: instalación de programas, formateo y actualización de software desde $20.000.')
 
+@push('structured-data')
+    <x-service-schema
+        name="Mantenimiento de computadores a domicilio"
+        description="Instalación de programas, formateo, actualización de software y mantenimiento de computadores y portátiles a domicilio en Armenia, Quindío."
+        :area="['@type' => 'City', 'name' => 'Armenia', 'containedInPlace' => ['@type' => 'State', 'name' => 'Quindío']]"
+        :offers="['Instalación de programas' => 40000, 'Actualización de software' => 20000, 'Mantenimiento de equipos' => 100000]" />
+@endpush
+
 @section('content')
 <div class="container mx-auto px-6 py-12">
 

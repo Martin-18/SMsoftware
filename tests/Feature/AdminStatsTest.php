@@ -88,3 +88,38 @@ test('the stats page counts in the database without loading every event', functi
     $response->assertOk()->assertViewHas('totals', ['visits' => 5, 'visitors' => 5, 'whatsapp' => 2, 'avisame' => 0]);
     expect($loadedModels)->toBe(0);
 });
+
+test('each bar of the chart shows its number of visits and its day', function () {
+    $this->travelTo('2026-12-04 15:00:00');
+    SiteEvent::factory()->count(2)->create(['created_at' => now()]);
+    SiteEvent::factory()->create(['created_at' => now()->subDays(2)]);
+
+    $response = $this->withSession(['admin_logged_in' => true])->get(route('admin.stats', ['dias' => 7]));
+
+    $response->assertOk()
+        ->assertViewHas('chartBars', fn (array $bars): bool => count($bars) === 7
+            && $bars[6] === ['label' => 'vie', 'sublabel' => '4/12', 'count' => 2]
+            && $bars[4] === ['label' => 'mié', 'sublabel' => '2/12', 'count' => 1])
+        ->assertSee('data-visitas="2"', false);
+});
+
+test('the 90 day chart groups visits by week', function () {
+    $this->travelTo('2026-12-04 15:00:00');
+    foreach ([0, 3, 40, 85] as $daysAgo) {
+        SiteEvent::factory()->create(['created_at' => now()->subDays($daysAgo)]);
+    }
+
+    $response = $this->withSession(['admin_logged_in' => true])->get(route('admin.stats', ['dias' => 90]));
+
+    $response->assertOk()->assertViewHas('chartBars', fn (array $bars): bool => count($bars) === 13
+        && array_sum(array_column($bars, 'count')) === 4
+        && $bars[0]['label'] === '6/9'
+        && $bars[0]['sublabel'] === 'al 12/9');
+});
+
+test('the chart works when there are no visits yet', function () {
+    $response = $this->withSession(['admin_logged_in' => true])->get(route('admin.stats', ['dias' => 30]));
+
+    $response->assertOk()->assertViewHas('chartBars', fn (array $bars): bool => count($bars) === 30
+        && array_sum(array_column($bars, 'count')) === 0);
+});

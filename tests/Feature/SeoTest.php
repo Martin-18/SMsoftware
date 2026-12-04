@@ -120,3 +120,25 @@ test('subpages tell search engines where they are in the site', function () {
     expect(collect($breadcrumb['itemListElement'])->pluck('item')->all())
         ->toBe(['https://smsoftware.lat/', 'https://smsoftware.lat/servicios-tecnicos']);
 });
+
+test('the sitemap lists every public page and nothing private', function () {
+    config(['app.url' => 'https://smsoftware.lat']);
+
+    $response = $this->get('/sitemap.xml');
+
+    $response->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+    preg_match_all('/<loc>(.*?)<\/loc>/', $response->getContent(), $locations);
+    expect($locations[1])->toBe([
+        'https://smsoftware.lat/',
+        'https://smsoftware.lat/diseno',
+        'https://smsoftware.lat/servicios-tecnicos',
+        'https://smsoftware.lat/ciberseguridad',
+        'https://smsoftware.lat/contacto',
+        'https://smsoftware.lat/politica-de-datos',
+    ])->and($response->getContent())->not->toContain('admin');
+});
+
+test('robots txt tells search engines where the sitemap is', function () {
+    expect(file_get_contents(public_path('robots.txt')))
+        ->toContain('Sitemap: https://smsoftware.lat/sitemap.xml');
+});

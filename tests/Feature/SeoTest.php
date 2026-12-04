@@ -202,3 +202,42 @@ test('team photos are light webp images with fixed size', function () {
         $response->assertSee("images/team/{$person}-smsoftware.webp\" width=\"112\" height=\"112\" loading=\"lazy\"", false);
     }
 });
+
+test('titles and descriptions with special characters are escaped only once', function () {
+    $view = $this->blade(<<<'BLADE'
+        @extends('layouts.app')
+        @section('title', 'Diseño & SEO "rápido" | SMsoftware')
+        @section('description', 'Planes & precios "claros"')
+        @section('content')
+        @endsection
+        BLADE);
+
+    $view->assertSee('<title>Diseño &amp; SEO &quot;rápido&quot; | SMsoftware</title>', false)
+        ->assertSee('<meta name="description" content="Planes &amp; precios &quot;claros&quot;">', false)
+        ->assertDontSee('&amp;amp;', false)
+        ->assertDontSee('&amp;quot;', false);
+});
+
+test('the index.php redirect never sends visitors to another site', function (string $requestLine, string $expectedTarget) {
+    $htaccess = file_get_contents(public_path('.htaccess'));
+    preg_match('/RewriteCond %\{THE_REQUEST\} (\S+)\s*\n\s*RewriteRule \^ (\S+) /', $htaccess, $rule);
+    preg_match('#'.str_replace('#', '\#', $rule[1]).'#', $requestLine, $match);
+
+    $target = str_replace('%1', $match[1] ?? '', $rule[2]);
+
+    expect($target)->toBe($expectedTarget);
+})->with([
+    'página interna' => ['GET /index.php/diseno HTTP/1.1', '/diseno'],
+    'solo index.php' => ['GET /index.php HTTP/1.1', '/'],
+    'con parámetros' => ['GET /index.php/diseno?utm_source=x HTTP/1.1', '/diseno'],
+    'intento de enviar a otro sitio' => ['GET /index.php//sitio-malo.example HTTP/1.1', '/sitio-malo.example'],
+]);
+
+test('the technical services description does not promise home visits from 20.000', function () {
+    $html = $this->get(route('technical.services'))->assertOk()->getContent();
+    preg_match('/<meta name="description" content="([^"]*)"/', $html, $description);
+
+    expect(html_entity_decode($description[1]))
+        ->not->toContain('a domicilio en Armenia, Quindío: instalación de programas, formateo y actualización de software desde')
+        ->toContain('+ domicilio');
+});

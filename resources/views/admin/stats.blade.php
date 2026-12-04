@@ -67,10 +67,11 @@
             <h2 class="text-lg font-bold text-white">{{ $byWeek ? 'Visitas por semana' : 'Visitas por día' }}</h2>
             <p class="text-xs text-slate-400">El número encima de cada barra son las visitas de ese {{ $byWeek ? 'periodo' : 'día' }}.</p>
         </div>
-        <div class="overflow-x-auto pb-2">
-            <div class="flex items-end gap-1.5" style="min-width: {{ count($chartBars) * 2.6 }}rem">
+        {{-- En computador las barras se ajustan al ancho; en celular se desliza y arranca mostrando hoy --}}
+        <div class="overflow-x-auto pb-2" data-grafica>
+            <div class="flex items-end gap-1.5 lg:gap-1">
                 @foreach($chartBars as $bar)
-                    <div class="flex-1 flex flex-col items-center min-w-[2.2rem]" data-visitas="{{ $bar['count'] }}"
+                    <div class="flex-1 flex flex-col items-center min-w-[2.2rem] lg:min-w-0" data-visitas="{{ $bar['count'] }}"
                          aria-label="{{ $bar['label'] }} {{ $bar['sublabel'] }}: {{ $bar['count'] }} {{ $bar['count'] === 1 ? 'visita' : 'visitas' }}">
                         <span class="text-xs font-bold mb-1 {{ $bar['count'] > 0 ? 'text-white' : 'text-slate-500' }}">{{ $bar['count'] }}</span>
                         <div class="w-full h-36 flex items-end">
@@ -83,6 +84,9 @@
                 @endforeach
             </div>
         </div>
+        <script>
+            document.querySelectorAll('[data-grafica]').forEach((grafica) => { grafica.scrollLeft = grafica.scrollWidth; });
+        </script>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">

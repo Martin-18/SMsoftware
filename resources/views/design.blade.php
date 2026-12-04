@@ -38,7 +38,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
         {{-- Plan Básico --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
-            <h3 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$449.000 COP</p>
             <p class="text-sm text-slate-400 mb-6">Ideal para emprendedores y marcas personales.</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
@@ -58,7 +58,7 @@
         {{-- Plan Intermedio --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border-2 border-blue-600 relative">
             <span class="absolute top-0 right-0 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">POPULAR</span>
-            <h3 class="text-xl font-bold text-white">PLAN INTERMEDIO – "Crecimiento Digital"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN INTERMEDIO – "Crecimiento Digital"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$799.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Básico</li>
@@ -79,7 +79,7 @@
 
         {{-- Plan Premium --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
-            <h3 class="text-xl font-bold text-white">PLAN PREMIUM – "Presencia Profesional"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN PREMIUM – "Presencia Profesional"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$1.199.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Intermedio</li>

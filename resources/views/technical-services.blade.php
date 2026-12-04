@@ -31,7 +31,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 💻
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Instalación de Programas</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Instalación de Programas</h2>
             <p class="text-sm text-slate-400 mb-4">Instalación profesional de software y herramientas.</p>
             <p class="text-3xl font-black text-blue-600">$40.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
@@ -55,7 +55,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 🔄
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Actualización de Software</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Actualización de Software</h2>
             <p class="text-sm text-slate-400 mb-4">Mantén tu equipo al día con las últimas versiones.</p>
             <p class="text-3xl font-black text-blue-600">$20.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
@@ -77,7 +77,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 🔧
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h2>
             <p class="text-sm text-slate-400 mb-4">Mantenimiento preventivo y correctivo de computadores.</p>
             <p class="text-3xl font-black text-blue-600">$100.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>

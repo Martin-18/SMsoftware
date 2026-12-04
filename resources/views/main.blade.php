@@ -87,7 +87,7 @@
                 </p>
                 <a href="{{ route('design') }}"
                    class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver planes →
+                    Ver planes de páginas web →
                 </a>
             </div>
 
@@ -102,7 +102,7 @@
                 </p>
                 <a href="{{ route('cybersecurity') }}"
                    class="inline-block text-slate-300 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver planes →
+                    Ver planes de ciberseguridad →
                 </a>
             </div>
 
@@ -117,7 +117,7 @@
                 </p>
                 <a href="{{ route('technical.services') }}"
                    class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver servicios →
+                    Ver servicios técnicos →
                 </a>
             </div>
         </div>

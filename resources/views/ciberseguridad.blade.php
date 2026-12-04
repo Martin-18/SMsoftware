@@ -25,7 +25,7 @@
         {{-- Escudo Esencial --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 relative">
             <span class="absolute top-0 right-8 bg-slate-700 text-white px-3 py-1 text-xs font-bold rounded-b-lg">PRÓXIMAMENTE</span>
-            <h3 class="text-xl font-bold text-white mb-2">🔒 Escudo Esencial</h3>
+            <h2 class="text-xl font-bold text-white mb-2">🔒 Escudo Esencial</h2>
             <p class="text-sm text-slate-400 mb-4">Protección básica para evitar brechas comunes.</p>
             <p class="text-3xl font-black text-slate-600 mb-6 select-none" aria-label="Precio disponible muy pronto">$ •••••</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
@@ -44,7 +44,7 @@
         {{-- Defensa Proactiva --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-lg border-2 border-blue-500 relative">
             <span class="absolute top-0 right-8 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-b-lg">PRÓXIMAMENTE</span>
-            <h3 class="text-xl font-bold text-white mb-2">🔒 Defensa Proactiva</h3>
+            <h2 class="text-xl font-bold text-white mb-2">🔒 Defensa Proactiva</h2>
             <p class="text-sm text-slate-400 mb-4">Monitoreo constante y blindaje avanzado.</p>
             <p class="text-3xl font-black text-slate-600 mb-6 select-none" aria-label="Precio disponible muy pronto">$ •••••</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
@@ -63,7 +63,7 @@
         {{-- Blindaje Total --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 relative">
             <span class="absolute top-0 right-8 bg-slate-700 text-white px-3 py-1 text-xs font-bold rounded-b-lg">PRÓXIMAMENTE</span>
-            <h3 class="text-xl font-bold text-white mb-2">🔒 Blindaje Total</h3>
+            <h2 class="text-xl font-bold text-white mb-2">🔒 Blindaje Total</h2>
             <p class="text-sm text-slate-400 mb-4">Solución integral para empresas de alto riesgo.</p>
             <p class="text-3xl font-black text-slate-600 mb-6 select-none" aria-label="Precio disponible muy pronto">$ •••••</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">

@@ -1,4 +1,4 @@
-<footer class="bg-slate-950 text-slate-500 pt-14 pb-8">
+<footer class="bg-slate-950 text-slate-400 pt-14 pb-8">
     <div class="container mx-auto px-6">
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
@@ -8,7 +8,7 @@
                 <a href="{{ route('home') }}" class="text-2xl font-bold text-slate-100">
                     SM<span class="text-blue-500">software</span>
                 </a>
-                <p class="mt-4 text-sm leading-relaxed text-slate-500">
+                <p class="mt-4 text-sm leading-relaxed text-slate-400">
                     Páginas web para negocios de toda Colombia, 100 % remoto.<br>
                     Soporte técnico a domicilio en Armenia, Quindío.
                 </p>
@@ -16,7 +16,7 @@
 
             {{-- Servicios --}}
             <div>
-                <h4 class="text-slate-100 font-semibold mb-4 text-sm uppercase tracking-wider">Servicios</h4>
+                <p class="text-slate-100 font-semibold mb-4 text-sm uppercase tracking-wider">Servicios</p>
                 <ul class="space-y-2 text-sm">
                     <li><a href="{{ route('design') }}" class="hover:text-slate-200 transition">Diseño Web</a></li>
                     <li><a href="{{ route('cybersecurity') }}" class="hover:text-slate-200 transition">Ciberseguridad</a></li>
@@ -27,7 +27,7 @@
 
             {{-- Contacto --}}
             <div>
-                <h4 class="text-slate-100 font-semibold mb-4 text-sm uppercase tracking-wider">Contacto</h4>
+                <p class="text-slate-100 font-semibold mb-4 text-sm uppercase tracking-wider">Contacto</p>
                 <ul class="space-y-2 text-sm">
                     <li>
                         <a href="mailto:contacto@smsoftware.lat" class="hover:text-slate-200 transition">

@@ -164,3 +164,31 @@ test('pages link the icons and the web manifest', function () {
     expect(json_decode(file_get_contents(public_path('site.webmanifest')), true))
         ->name->toBe('SMsoftware');
 });
+
+test('headings never skip a level', function (string $routeName) {
+    $html = $this->get(route($routeName))->assertOk()->getContent();
+    preg_match_all('/<h([1-6])[\s>]/', $html, $levels);
+
+    $previous = 0;
+    foreach (array_map('intval', $levels[1]) as $level) {
+        expect($level)->toBeLessThanOrEqual($previous + 1, "Un h{$level} viene después de un h{$previous} en {$routeName}");
+        $previous = $level;
+    }
+})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy']);
+
+test('the whatsapp chat buttons have accessible names', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('id="whatsapp-toggle" aria-label="Abrir chat de WhatsApp"', false)
+        ->assertSee('id="whatsapp-close" aria-label="Cerrar chat de WhatsApp"', false);
+});
+
+test('home page service links say where they lead', function () {
+    $response = $this->get(route('home'));
+
+    $response->assertOk()
+        ->assertSee('Ver planes de páginas web →')
+        ->assertSee('Ver planes de ciberseguridad →')
+        ->assertSee('Ver servicios técnicos →');
+});

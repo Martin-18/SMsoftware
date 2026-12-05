@@ -49,6 +49,8 @@ class AdminStatsController extends Controller
             ->toBase()
             ->pluck('total', 'type');
 
+        $visitsPerDay = $this->visitsPerDay($since, $start, $today);
+
         return view('admin.stats', [
             'days' => $days,
             'periods' => self::PERIODS,
@@ -58,13 +60,50 @@ class AdminStatsController extends Controller
                 'whatsapp' => (int) ($countsByType[SiteEvent::TYPE_WHATSAPP] ?? 0),
                 'avisame' => (int) ($countsByType[SiteEvent::TYPE_AVISAME] ?? 0),
             ],
-            'visitsPerDay' => $this->visitsPerDay($since, $start, $today),
+            'visitsPerDay' => $visitsPerDay,
+            'chartBars' => $days > 30 ? $this->weeklyBars($visitsPerDay) : $this->dailyBars($visitsPerDay),
             'topPages' => $this->ranking($since, SiteEvent::TYPE_VISIT, 'path'),
             'sources' => $this->ranking($since, SiteEvent::TYPE_VISIT, 'source'),
             'devices' => $this->ranking($since, SiteEvent::TYPE_VISIT, 'device'),
             'whatsappByPage' => $this->ranking($since, SiteEvent::TYPE_WHATSAPP, 'path'),
             'avisameByPlan' => $this->ranking($since, SiteEvent::TYPE_AVISAME, 'label'),
         ]);
+    }
+
+    /**
+     * Una barra por día: abreviatura del día, fecha corta y número de visitas.
+     *
+     * @param  array<string, int>  $visitsPerDay
+     * @return list<array{label: string, sublabel: string, count: int}>
+     */
+    private function dailyBars(array $visitsPerDay): array
+    {
+        $weekdays = [1 => 'lun', 2 => 'mar', 3 => 'mié', 4 => 'jue', 5 => 'vie', 6 => 'sáb', 7 => 'dom'];
+
+        return collect($visitsPerDay)->map(function (int $count, string $date) use ($weekdays): array {
+            $day = Carbon::parse($date);
+
+            return ['label' => $weekdays[$day->dayOfWeekIso], 'sublabel' => $day->format('j/n'), 'count' => $count];
+        })->values()->all();
+    }
+
+    /**
+     * Una barra por cada 7 días (para periodos largos), con la fecha de inicio y de fin.
+     *
+     * @param  array<string, int>  $visitsPerDay
+     * @return list<array{label: string, sublabel: string, count: int}>
+     */
+    private function weeklyBars(array $visitsPerDay): array
+    {
+        return collect($visitsPerDay)->chunk(7)->map(function ($week): array {
+            $dates = $week->keys();
+
+            return [
+                'label' => Carbon::parse($dates->first())->format('j/n'),
+                'sublabel' => 'al '.Carbon::parse($dates->last())->format('j/n'),
+                'count' => $week->sum(),
+            ];
+        })->values()->all();
     }
 
     /**

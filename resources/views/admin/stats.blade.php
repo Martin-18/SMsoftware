@@ -20,7 +20,8 @@
         'otro' => 'Otros sitios',
     ];
     $deviceNames = ['mobile' => '📱 Celular', 'desktop' => '💻 Computador'];
-    $maxPerDay = max(1, ...array_values($visitsPerDay));
+    $maxPerBar = max(1, ...array_column($chartBars, 'count'));
+    $byWeek = $days > 30;
     $totalDevices = max(1, array_sum($devices));
 @endphp
 
@@ -60,21 +61,32 @@
         @endforeach
     </div>
 
-    {{-- Visitas por día --}}
+    {{-- Visitas por día (o por semana en 90 días): cada barra muestra su número --}}
     <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-8">
-        <h2 class="text-lg font-bold text-white mb-4">Visitas por día</h2>
-        <div class="flex items-end gap-px sm:gap-1 h-40">
-            @foreach($visitsPerDay as $date => $count)
-                <div class="flex-1 h-full flex items-end" title="{{ \Illuminate\Support\Carbon::parse($date)->format('d/m') }}: {{ $count }} {{ $count === 1 ? 'visita' : 'visitas' }}">
-                    <div class="w-full rounded-t bg-blue-500/80 hover:bg-blue-400 transition {{ $count === 0 ? 'opacity-20' : '' }}"
-                         style="height: {{ max(2, round($count / $maxPerDay * 100)) }}%"></div>
-                </div>
-            @endforeach
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-4">
+            <h2 class="text-lg font-bold text-white">{{ $byWeek ? 'Visitas por semana' : 'Visitas por día' }}</h2>
+            <p class="text-xs text-slate-400">El número encima de cada barra son las visitas de ese {{ $byWeek ? 'periodo' : 'día' }}.</p>
         </div>
-        <div class="flex justify-between text-xs text-slate-500 mt-2">
-            <span>{{ \Illuminate\Support\Carbon::parse(array_key_first($visitsPerDay))->format('d/m/Y') }}</span>
-            <span>Hoy</span>
+        {{-- En computador las barras se ajustan al ancho; en celular se desliza y arranca mostrando hoy --}}
+        <div class="overflow-x-auto pb-2" data-grafica>
+            <div class="flex items-end gap-1.5 lg:gap-1">
+                @foreach($chartBars as $bar)
+                    <div class="flex-1 flex flex-col items-center min-w-[2.2rem] lg:min-w-0" data-visitas="{{ $bar['count'] }}"
+                         aria-label="{{ $bar['label'] }} {{ $bar['sublabel'] }}: {{ $bar['count'] }} {{ $bar['count'] === 1 ? 'visita' : 'visitas' }}">
+                        <span class="text-xs font-bold mb-1 {{ $bar['count'] > 0 ? 'text-white' : 'text-slate-500' }}">{{ $bar['count'] }}</span>
+                        <div class="w-full h-36 flex items-end">
+                            <div class="w-full rounded-t {{ $bar['count'] > 0 ? 'bg-blue-500 hover:bg-blue-400' : 'bg-slate-700' }} transition"
+                                 style="height: {{ $bar['count'] > 0 ? max(4, round($bar['count'] / $maxPerBar * 100)) : 2 }}%"></div>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-300 mt-2 whitespace-nowrap">{{ $bar['label'] }}</span>
+                        <span class="text-[10px] text-slate-400 whitespace-nowrap">{{ $bar['sublabel'] }}</span>
+                    </div>
+                @endforeach
+            </div>
         </div>
+        <script>
+            document.querySelectorAll('[data-grafica]').forEach((grafica) => { grafica.scrollLeft = grafica.scrollWidth; });
+        </script>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">

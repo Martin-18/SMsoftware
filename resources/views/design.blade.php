@@ -1,24 +1,44 @@
 @extends('layouts.app')
 
-@section('title', 'Diseño Web Profesional | SMsoftware')
+@section('title', 'Diseño de páginas web económicas en Colombia | SMsoftware')
+@section('description', 'Páginas web económicas para emprendedores y negocios en toda Colombia: planes desde $449.000 con entrega en pocos días. Mucho más barato que el mercado.')
+
+@push('structured-data')
+    <x-service-schema
+        name="Diseño de páginas web"
+        description="Páginas web profesionales y económicas para emprendedores y negocios de toda Colombia, con trabajo 100 % remoto."
+        :area="['@type' => 'Country', 'name' => 'Colombia']"
+        :offers="['Plan Básico – Presencia Web' => 449000, 'Plan Intermedio – Crecimiento Digital' => 799000, 'Plan Premium – Presencia Profesional' => 1199000]" />
+@endpush
 
 @section('content')
 <div class="container mx-auto px-6 py-12">
 
     {{-- Intro --}}
     <section class="mb-16 text-center">
-        <h1 class="text-4xl font-bold mb-6 text-white">Diseño Web Profesional</h1>
+        <h1 class="text-4xl font-bold mb-6 text-white">Diseño de páginas web económicas</h1>
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-            Impulsamos tu marca con sitios web administrables, optimizados y adaptables.
-            Creamos experiencias digitales que conectan.
+            Creamos tu página web profesional, administrable y adaptada al celular, sin importar en qué ciudad de Colombia estés:
+            trabajamos 100 % de forma remota.
         </p>
+    </section>
+
+    {{-- Comparación de precios con el mercado --}}
+    <section class="max-w-3xl mx-auto mb-16 bg-blue-950/40 border border-blue-800/60 rounded-2xl p-6 md:p-8 text-center">
+        <h2 class="text-2xl font-bold text-white mb-3">💰 Mucho más barato que la competencia</h2>
+        <p class="text-slate-300 leading-relaxed">
+            En Colombia, una página web suele costar entre <strong class="text-white">$1.800.000 y $7.500.000</strong>.
+            Con SMsoftware tu página web profesional empieza en <strong class="text-blue-400">$449.000</strong>:
+            precios demasiado asequibles, pensados para emprendedores y negocios que están creciendo.
+        </p>
+        <p class="text-xs text-slate-400 mt-3">Rangos de referencia de guías de precios del mercado colombiano en 2026.</p>
     </section>
 
     {{-- Planes --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
         {{-- Plan Básico --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
-            <h3 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$449.000 COP</p>
             <p class="text-sm text-slate-400 mb-6">Ideal para emprendedores y marcas personales.</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
@@ -38,7 +58,7 @@
         {{-- Plan Intermedio --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border-2 border-blue-600 relative">
             <span class="absolute top-0 right-0 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-bl-lg">POPULAR</span>
-            <h3 class="text-xl font-bold text-white">PLAN INTERMEDIO – "Crecimiento Digital"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN INTERMEDIO – "Crecimiento Digital"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$799.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Básico</li>
@@ -59,7 +79,7 @@
 
         {{-- Plan Premium --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
-            <h3 class="text-xl font-bold text-white">PLAN PREMIUM – "Presencia Profesional"</h3>
+            <h2 class="text-xl font-bold text-white">PLAN PREMIUM – "Presencia Profesional"</h2>
             <p class="text-3xl font-black text-blue-600 my-4">$1.199.000 COP</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Incluye todos los servicios del Plan Intermedio</li>

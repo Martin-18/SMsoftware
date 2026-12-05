@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminStatsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SiteEventController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\RecordPageVisit;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,7 @@ Route::middleware(RecordPageVisit::class)->group(function () {
 
 Route::post('/contacto', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
 Route::post('/estadisticas/evento', [SiteEventController::class, 'store'])->name('site-events.store')->middleware('throttle:30,1');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // ─── Auth admin
 Route::get('/admin', [AdminController::class, 'showLoginForm'])->name('admin.login');

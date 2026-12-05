@@ -1,16 +1,25 @@
 @extends('layouts.app')
 
-@section('title', 'Servicios Técnicos | SMsoftware')
+@section('title', 'Mantenimiento de computadores a domicilio en Armenia | SMsoftware')
+@section('description', 'Mantenimiento de computadores y portátiles en Armenia, Quindío: instalación de programas, formateo y actualización de software desde $20.000 + domicilio.')
+
+@push('structured-data')
+    <x-service-schema
+        name="Mantenimiento de computadores a domicilio"
+        description="Instalación de programas, formateo, actualización de software y mantenimiento de computadores y portátiles a domicilio en Armenia, Quindío."
+        :area="['@type' => 'City', 'name' => 'Armenia', 'containedInPlace' => ['@type' => 'State', 'name' => 'Quindío']]"
+        :offers="['Instalación de programas' => 40000, 'Actualización de software' => 20000, 'Mantenimiento de equipos' => 100000]" />
+@endpush
 
 @section('content')
 <div class="container mx-auto px-6 py-12">
 
     {{-- Intro --}}
     <section class="mb-16 text-center">
-        <h1 class="text-4xl font-bold mb-6 text-white">Servicios Técnicos</h1>
+        <h1 class="text-4xl font-bold mb-6 text-white">Mantenimiento de computadores a domicilio en Armenia</h1>
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-            Instalación de programas, actualización de software y mantenimiento de equipos.
-            Tu equipo funcionando como nuevo.
+            Instalación de programas, formateo, actualización de software y mantenimiento de computadores y portátiles.
+            Vamos hasta tu casa u oficina en Armenia, Quindío, y dejamos tu equipo funcionando como nuevo.
         </p>
     </section>
 
@@ -22,7 +31,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 💻
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Instalación de Programas</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Instalación de Programas</h2>
             <p class="text-sm text-slate-400 mb-4">Instalación profesional de software y herramientas.</p>
             <p class="text-3xl font-black text-blue-600">$40.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
@@ -30,6 +39,7 @@
                 <li>📦 Instalación de Office y suites ofimáticas</li>
                 <li>🎨 Software de diseño y edición</li>
                 <li>🛡️ Antivirus y seguridad</li>
+                <li>💿 Formateo e instalación de Windows</li>
                 <li>⚙️ Configuración personalizada</li>
                 <li>⏱️ Listo el mismo día</li>
             </ul>
@@ -45,7 +55,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 🔄
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Actualización de Software</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Actualización de Software</h2>
             <p class="text-sm text-slate-400 mb-4">Mantén tu equipo al día con las últimas versiones.</p>
             <p class="text-3xl font-black text-blue-600">$20.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
@@ -67,7 +77,7 @@
             <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
                 🔧
             </div>
-            <h3 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h3>
+            <h2 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h2>
             <p class="text-sm text-slate-400 mb-4">Mantenimiento preventivo y correctivo de computadores.</p>
             <p class="text-3xl font-black text-blue-600">$100.000 COP</p>
             <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>

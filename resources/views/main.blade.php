@@ -9,15 +9,15 @@
         {{-- Texto --}}
         <div class="md:w-1/2 animate-on-scroll">
             <span class="inline-block bg-blue-600/20 text-blue-400 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6">
-                Quindío · Armenia · Colombia
+                Desde Armenia, Quindío, para toda Colombia · 100 % remoto
             </span>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight">
-                Diseño Web y<br>
-                <span class="text-blue-500">Ciberseguridad</span><br>
+                Páginas web<br>
+                <span class="text-blue-500">profesionales</span><br>
                 para tu negocio
             </h1>
             <p class="text-lg text-slate-300 mb-10 max-w-lg">
-                En SMsoftware construimos tu presencia digital con páginas modernas y protegemos tu información con soluciones proactivas.
+                En SMsoftware diseñamos tu página web desde $449.000, mucho más barato que el mercado, y te damos soporte técnico para tus equipos. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia.
             </p>
             <div class="flex flex-wrap gap-4">
                 <a href="{{ route('contact') }}"
@@ -72,7 +72,7 @@
     <div class="container mx-auto px-6">
         <h2 class="text-3xl font-bold text-center text-white mb-4 animate-on-scroll">Nuestros Servicios</h2>
         <p class="text-center text-slate-400 mb-14 max-w-xl mx-auto animate-on-scroll delay-100">
-            Soluciones digitales completas para impulsar y proteger tu negocio en el Quindío.
+            Páginas web, soporte técnico y, muy pronto, ciberseguridad para negocios de toda Colombia.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -83,11 +83,11 @@
                 </div>
                 <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Diseño Web</h3>
                 <p class="text-slate-400 group-hover:text-blue-100 text-sm leading-relaxed mb-6 transition">
-                    Páginas web corporativas, landing pages y tiendas online. Responsive, rápidas y administrables.
+                    Diseño de páginas web corporativas, landing pages y tiendas online desde $449.000. Rápidas, adaptables al celular y fáciles de administrar.
                 </p>
                 <a href="{{ route('design') }}"
                    class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver planes →
+                    Ver planes de páginas web →
                 </a>
             </div>
 
@@ -102,7 +102,7 @@
                 </p>
                 <a href="{{ route('cybersecurity') }}"
                    class="inline-block text-slate-300 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver planes →
+                    Ver planes de ciberseguridad →
                 </a>
             </div>
 
@@ -113,11 +113,11 @@
                 </div>
                 <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Servicios Técnicos</h3>
                 <p class="text-slate-400 group-hover:text-blue-100 text-sm leading-relaxed mb-6 transition">
-                    Instalación de programas, actualización de software y mantenimiento de equipos.
+                    Mantenimiento de computadores y portátiles a domicilio en Armenia: instalación de programas, formateo y actualización de software.
                 </p>
                 <a href="{{ route('technical.services') }}"
                    class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
-                    Ver servicios →
+                    Ver servicios técnicos →
                 </a>
             </div>
         </div>
@@ -155,8 +155,8 @@
             <div class="text-center animate-on-scroll">
                 {{-- Avatar con imagen real --}}
                 <div class="w-28 h-28 rounded-full mx-auto mb-5 overflow-hidden border-4 border-blue-500 shadow-lg">
-                    @if(file_exists(public_path('images/team/martin.jpg.jpeg')))
-                        <img src="{{ asset('images/team/martin.jpg.jpeg') }}" alt="Martín - SMsoftware" class="w-full h-full object-cover">
+                    @if(file_exists(public_path('images/team/martin-smsoftware.webp')))
+                        <img src="{{ asset('images/team/martin-smsoftware.webp') }}" width="112" height="112" loading="lazy" decoding="async" alt="Martín, diseño web y frontend en SMsoftware" class="w-full h-full object-cover">
                     @else
                         <div class="w-full h-full bg-blue-600 flex items-center justify-center">
                             <span class="text-white text-3xl font-black">M</span>
@@ -173,8 +173,8 @@
             <div class="text-center animate-on-scroll delay-200">
                 {{-- Avatar con imagen real --}}
                 <div class="w-28 h-28 rounded-full mx-auto mb-5 overflow-hidden border-4 border-slate-600 shadow-lg">
-                    @if(file_exists(public_path('images/team/samuel.jpg.jpg')))
-                        <img src="{{ asset('images/team/samuel.jpg.jpg') }}" alt="Samuel - SMsoftware" class="w-full h-full object-cover">
+                    @if(file_exists(public_path('images/team/samuel-smsoftware.webp')))
+                        <img src="{{ asset('images/team/samuel-smsoftware.webp') }}" width="112" height="112" loading="lazy" decoding="async" alt="Samuel, ciberseguridad y redes en SMsoftware" class="w-full h-full object-cover">
                     @else
                         <div class="w-full h-full bg-slate-700 flex items-center justify-center">
                             <span class="text-white text-3xl font-black">S</span>

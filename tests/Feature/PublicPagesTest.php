@@ -30,6 +30,13 @@ test('responses include security headers', function () {
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 });
 
+test('the web server hides which PHP version runs the site', function () {
+    // El hosting no deja apagar expose_php, así que el .htaccess quita la cabecera X-Powered-By.
+    expect(file_get_contents(public_path('.htaccess')))
+        ->toContain('Header always unset X-Powered-By')
+        ->toContain('Header unset X-Powered-By');
+});
+
 test('category pages only show services from their category', function () {
     $designService = Service::factory()->create(['category' => 'diseno', 'title' => 'Landing para cafetería']);
     $securityService = Service::factory()->create(['category' => 'ciberseguridad', 'title' => 'Auditoría de red']);

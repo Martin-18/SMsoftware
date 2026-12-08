@@ -13,6 +13,10 @@
            class="{{ request()->routeIs('admin.stats') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
             Estadísticas
         </a>
+        <a href="{{ route('portfolio') }}"
+           class="{{ request()->routeIs('portfolio') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
+            Portafolio
+        </a>
     </div>
 
     <form action="{{ route('admin.logout') }}" method="POST">

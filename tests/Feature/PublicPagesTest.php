@@ -46,6 +46,55 @@ test('category pages only show services from their category', function () {
         ->assertDontSee($securityService->title);
 });
 
+test('the design page shows the new prices and plan features', function () {
+    $response = $this->get(route('design'));
+
+    $response->assertOk()
+        ->assertSee('$499.000 COP')
+        ->assertSee('Certificado SSL')
+        ->assertSee('Formularios protegidos contra spam')
+        ->assertSee('$150.000 COP')
+        ->assertSee('/ mes')
+        ->assertSee('Hosting')
+        ->assertSee('Renovación del dominio')
+        ->assertSee('Pequeños cambios');
+});
+
+test('no page shows the old starting price', function (string $routeName) {
+    $this->get(route($routeName))->assertOk()->assertDontSee('449.000');
+})->with(['home', 'design', 'contact']);
+
+test('the site promises a reply in less than 24 hours', function (string $routeName) {
+    $this->get(route($routeName))->assertOk()->assertSee('menos de 24 horas');
+})->with(['home', 'contact', 'technical.services']);
+
+test('no page promises a different reply time', function (string $routeName) {
+    $this->get(route($routeName))
+        ->assertOk()
+        ->assertDontSee('Responde en minutos')
+        ->assertDontSee('Respondemos rápido')
+        ->assertDontSee('Respuesta inmediata');
+})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy']);
+
+test('the whatsapp widget says we reply in less than 24 hours', function () {
+    $this->get(route('home'))->assertSee('Responde en menos de 24 horas');
+});
+
+test('the technical services page offers a 15 day guarantee and data recovery after a diagnosis', function () {
+    $this->get(route('technical.services'))
+        ->assertOk()
+        ->assertSee('15 días de garantía')
+        ->assertSee('Recuperación de datos según diagnóstico')
+        ->assertDontSee('No cobramos si no quedas satisfecho');
+});
+
+test('the full cybersecurity plan trains only non technical staff', function () {
+    $this->get(route('cybersecurity'))
+        ->assertOk()
+        ->assertSee('Capacitación para personal no técnico')
+        ->assertDontSee('Capacitación al personal');
+});
+
 test('the cybersecurity page announces its plans as coming soon', function () {
     $response = $this->get(route('cybersecurity'));
 

@@ -1,14 +1,19 @@
 @extends('layouts.app')
 
 @section('title', 'Diseño de páginas web económicas en Colombia | SMsoftware')
-@section('description', 'Páginas web económicas para emprendedores y negocios en toda Colombia: planes desde $449.000 con entrega en pocos días. Mucho más barato que el mercado.')
+@section('description', 'Páginas web económicas para emprendedores y negocios en toda Colombia: planes desde $499.000 con entrega en pocos días y mantenimiento mensual opcional.')
 
 @push('structured-data')
     <x-service-schema
         name="Diseño de páginas web"
         description="Páginas web profesionales y económicas para emprendedores y negocios de toda Colombia, con trabajo 100 % remoto."
         :area="['@type' => 'Country', 'name' => 'Colombia']"
-        :offers="['Plan Básico – Presencia Web' => 449000, 'Plan Intermedio – Crecimiento Digital' => 799000, 'Plan Premium – Presencia Profesional' => 1199000]" />
+        :offers="[
+            'Plan Básico – Presencia Web' => 499000,
+            'Plan Intermedio – Crecimiento Digital' => 799000,
+            'Plan Premium – Presencia Profesional' => 1199000,
+            'Plan Mensual – Hosting, dominio y mantenimiento' => ['price' => 150000, 'unit' => 'MON'],
+        ]" />
 @endpush
 
 @section('content')
@@ -28,7 +33,7 @@
         <h2 class="text-2xl font-bold text-white mb-3">💰 Mucho más barato que la competencia</h2>
         <p class="text-slate-300 leading-relaxed">
             En Colombia, una página web suele costar entre <strong class="text-white">$1.800.000 y $7.500.000</strong>.
-            Con SMsoftware tu página web profesional empieza en <strong class="text-blue-400">$449.000</strong>:
+            Con SMsoftware tu página web profesional empieza en <strong class="text-blue-400">$499.000</strong>:
             precios demasiado asequibles, pensados para emprendedores y negocios que están creciendo.
         </p>
         <p class="text-xs text-slate-400 mt-3">Rangos de referencia de guías de precios del mercado colombiano en 2026.</p>
@@ -39,13 +44,14 @@
         {{-- Plan Básico --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 ">
             <h2 class="text-xl font-bold text-white">PLAN BÁSICO – "Presencia Web"</h2>
-            <p class="text-3xl font-black text-blue-600 my-4">$449.000 COP</p>
+            <p class="text-3xl font-black text-blue-600 my-4">$499.000 COP</p>
             <p class="text-sm text-slate-400 mb-6">Ideal para emprendedores y marcas personales.</p>
             <ul class="text-sm text-slate-400 space-y-3 mb-8">
                 <li>✅ Diseño web personalizado (1 a 3 secciones)</li>
                 <li>✅ Adaptación a todos los dispositivos (responsive)</li>
                 <li>✅ Integración con redes sociales</li>
                 <li>✅ Botón de contacto directo</li>
+                <li>✅ Certificado SSL (candado de seguridad)</li>
                 <li>✅ Pago inicial de dominio y hosting</li>
                 <li>✅ Entrega en 2 a 3 días</li>
             </ul>
@@ -66,6 +72,7 @@
                 <li>✅ Diseño 100% responsive</li>
                 <li>✅ Menú de navegación personalizado</li>
                 <li>✅ Galería de imágenes o portafolio</li>
+                <li>✅ Formularios protegidos contra spam</li>
                 <li>✅ Integración con base de datos</li>
                 <li>✅ Panel de administrador para gestionar contenido</li>
                 <li>✅ Panel de estadísticas (visitas, productos)</li>
@@ -96,6 +103,25 @@
             </a>
         </div>
     </div>
+
+    {{-- Plan mensual: se suma a cualquier plan de diseño --}}
+    <section class="mb-20 bg-slate-900 rounded-2xl border border-blue-800/60 p-8 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.2fr_auto] gap-8 items-center">
+        <div>
+            <h2 class="text-xl font-bold text-white">PLAN MENSUAL – "Tu página siempre al día"</h2>
+            <p class="text-3xl font-black text-blue-600 my-4">$150.000 COP <span class="text-lg font-semibold text-slate-400">/ mes</span></p>
+            <p class="text-sm text-slate-400">Se suma a cualquier plan de diseño para que no te preocupes por nada después de la entrega.</p>
+        </div>
+        <ul class="text-sm text-slate-400 space-y-3">
+            <li>✅ Hosting de tu página web</li>
+            <li>✅ Renovación del dominio</li>
+            <li>✅ Mantenimiento y actualizaciones</li>
+            <li>✅ Pequeños cambios de texto e imágenes</li>
+        </ul>
+        <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20Plan%20Mensual%20de%20mantenimiento"
+           class="block text-center bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition whitespace-nowrap">
+            Seleccionar Plan
+        </a>
+    </section>
 
     {{-- Servicios dinámicos — vienen del admin, no de la vista --}}
     @if($services->isNotEmpty())

@@ -17,7 +17,7 @@
                 para tu negocio
             </h1>
             <p class="text-lg text-slate-300 mb-10 max-w-lg">
-                En SMsoftware diseñamos tu página web desde $449.000, mucho más barato que el mercado, y te damos soporte técnico para tus equipos. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia.
+                En SMsoftware diseñamos tu página web desde $499.000, mucho más barato que el mercado, y te damos soporte técnico para tus equipos. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia.
             </p>
             <div class="flex flex-wrap gap-4">
                 <a href="{{ route('contact') }}"
@@ -83,7 +83,7 @@
                 </div>
                 <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Diseño Web</h3>
                 <p class="text-slate-400 group-hover:text-blue-100 text-sm leading-relaxed mb-6 transition">
-                    Diseño de páginas web corporativas, landing pages y tiendas online desde $449.000. Rápidas, adaptables al celular y fáciles de administrar.
+                    Diseño de páginas web corporativas, landing pages y tiendas online desde $499.000. Rápidas, adaptables al celular y fáciles de administrar.
                 </p>
                 <a href="{{ route('design') }}"
                    class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
@@ -134,7 +134,7 @@
             </div>
             <div>
                 <div class="text-3xl font-black text-blue-500 mb-2 animate-on-scroll delay-100">24h</div>
-                <p class="text-sm text-slate-400">Tiempo máximo de respuesta a tu consulta</p>
+                <p class="text-sm text-slate-400">Respondemos tu consulta en menos de 24 horas</p>
             </div>
             <div>
                 <div class="text-3xl font-black text-blue-500 mb-2 animate-on-scroll delay-200">Ley 1581</div>

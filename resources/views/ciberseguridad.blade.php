@@ -70,7 +70,7 @@
                 <li>🏢 Seguridad corporativa a medida</li>
                 <li>⚖️ Cumplimiento normativo (GDPR/Ley 1581)</li>
                 <li>⚡ Respuesta a incidentes 24/7</li>
-                <li>🎓 Capacitación al personal</li>
+                <li>🎓 Capacitación para personal no técnico</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20quiero%20ser%20de%20los%20primeros%20en%20el%20plan%20Blindaje%20Total%20de%20Ciberseguridad"
                data-track="avisame" data-label="Blindaje Total"

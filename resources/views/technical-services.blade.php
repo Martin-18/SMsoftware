@@ -85,7 +85,7 @@
                 <li>🧹 Limpieza física de hardware</li>
                 <li>🔍 Diagnóstico de problemas</li>
                 <li>⚡ Optimización de sistema</li>
-                <li>💾 Recuperación de datos</li>
+                <li>💾 Recuperación de datos según diagnóstico</li>
                 <li>⏱️ 24 a 48 horas</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Mantenimiento%20de%20Equipos"
@@ -121,13 +121,13 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="text-center p-6">
                 <div class="text-4xl mb-4">🛡️</div>
-                <h3 class="font-bold text-white mb-2">Garantía de Satisfacción</h3>
-                <p class="text-sm text-slate-400">No cobramos si no quedas satisfecho con el servicio</p>
+                <h3 class="font-bold text-white mb-2">Garantía de 15 Días</h3>
+                <p class="text-sm text-slate-400">15 días de garantía en cada servicio técnico</p>
             </div>
             <div class="text-center p-6">
                 <div class="text-4xl mb-4">⚡</div>
                 <h3 class="font-bold text-white mb-2">Soporte Rápido</h3>
-                <p class="text-sm text-slate-400">Respuesta inmediata vía WhatsApp y atención local</p>
+                <p class="text-sm text-slate-400">Respuesta en menos de 24 horas por WhatsApp y atención local</p>
             </div>
             <div class="text-center p-6">
                 <div class="text-4xl mb-4">💰</div>

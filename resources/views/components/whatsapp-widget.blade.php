@@ -18,7 +18,7 @@
             </div>
             <div>
                 <p class="font-semibold text-sm">SMsoftware</p>
-                <p class="text-xs text-green-100">Responde en minutos</p>
+                <p class="text-xs text-green-100">Responde en menos de 24 horas</p>
             </div>
             <button id="whatsapp-close" aria-label="Cerrar chat de WhatsApp" class="ml-auto text-white/80 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

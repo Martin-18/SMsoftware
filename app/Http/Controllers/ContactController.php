@@ -35,6 +35,6 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contact')
-            ->with('success', '¡Mensaje enviado! Te responderemos pronto.');
+            ->with('success', '¡Mensaje enviado! Te responderemos en menos de 24 horas.');
     }
 }

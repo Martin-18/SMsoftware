@@ -36,7 +36,7 @@ test('each public page has its own title and description', function () {
 test('the home page title shows the starting price', function () {
     $response = $this->get(route('home'));
 
-    $response->assertSee('<title>Páginas web desde $449.000 y soporte técnico | SMsoftware</title>', false);
+    $response->assertSee('<title>Páginas web desde $499.000 y soporte técnico | SMsoftware</title>', false);
 });
 
 test('the canonical url is the clean address of the page', function (string $path, string $canonical) {
@@ -99,8 +99,20 @@ test('the design page lists its plans with prices in pesos', function () {
 
     $service = collect(structuredDataItems($html))->firstWhere('@type', 'Service');
     $offers = collect($service['offers']['itemListElement']);
-    expect($offers->pluck('price')->all())->toBe(['449000', '799000', '1199000'])
+    expect($offers->pluck('price')->all())->toBe(['499000', '799000', '1199000', '150000'])
         ->and($offers->pluck('priceCurrency')->unique()->all())->toBe(['COP']);
+});
+
+test('the monthly plan is marked as a price per month for search engines', function () {
+    $html = $this->get(route('design'))->assertOk()->getContent();
+
+    $service = collect(structuredDataItems($html))->firstWhere('@type', 'Service');
+    $offers = collect($service['offers']['itemListElement']);
+    $monthly = $offers->firstWhere('price', '150000');
+
+    expect($monthly['priceSpecification'])
+        ->toMatchArray(['@type' => 'UnitPriceSpecification', 'price' => '150000', 'priceCurrency' => 'COP', 'unitCode' => 'MON'])
+        ->and($offers->firstWhere('price', '499000'))->not->toHaveKey('priceSpecification');
 });
 
 test('the technical services page says it serves Armenia', function () {

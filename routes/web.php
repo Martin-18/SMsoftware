@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminContactController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminStatsController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SiteEventController;
 use App\Http\Controllers\SitemapController;
@@ -43,4 +44,7 @@ Route::middleware(['admin'])->group(function () {
 
     // Estadísticas
     Route::get('/admin/estadisticas', [AdminStatsController::class, 'index'])->name('admin.stats');
+
+    // Portafolio: privado mientras muestre demos; al publicarlo se saca de este grupo y se agrega al menú y al sitemap
+    Route::get('/portafolio', [PortfolioController::class, 'index'])->name('portfolio');
 });

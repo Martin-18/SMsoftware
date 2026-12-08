@@ -2,7 +2,25 @@
 
 @php
     // Un servicio con sus planes y precios en pesos colombianos, ofrecido por la organización.
+    // Cada plan es un precio único (int) o un precio por mes (['price' => int, 'unit' => 'MON']).
     $siteUrl = rtrim(config('app.url'), '/');
+
+    $offer = function (int|array $plan, string $offerName): array {
+        $price = (string) (is_array($plan) ? $plan['price'] : $plan);
+        $item = ['@type' => 'Offer', 'name' => $offerName, 'price' => $price, 'priceCurrency' => 'COP'];
+
+        if (is_array($plan)) {
+            $item['priceSpecification'] = [
+                '@type' => 'UnitPriceSpecification',
+                'price' => $price,
+                'priceCurrency' => 'COP',
+                'unitCode' => $plan['unit'],
+                'referenceQuantity' => ['@type' => 'QuantitativeValue', 'value' => 1, 'unitCode' => $plan['unit']],
+            ];
+        }
+
+        return $item;
+    };
 
     $service = [
         '@context' => 'https://schema.org',
@@ -14,12 +32,7 @@
         'offers' => [
             '@type' => 'OfferCatalog',
             'name' => $name,
-            'itemListElement' => collect($offers)->map(fn (int $price, string $offerName): array => [
-                '@type' => 'Offer',
-                'name' => $offerName,
-                'price' => (string) $price,
-                'priceCurrency' => 'COP',
-            ])->values()->all(),
+            'itemListElement' => collect($offers)->map($offer)->values()->all(),
         ],
     ];
 @endphp

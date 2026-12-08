@@ -32,7 +32,7 @@ test('a visitor can send a contact message', function () {
 
     $this->post(route('contact.store'), validContactData())
         ->assertRedirect(route('contact'))
-        ->assertSessionHas('success');
+        ->assertSessionHas('success', '¡Mensaje enviado! Te responderemos en menos de 24 horas.');
 
     $contact = Contact::sole();
 

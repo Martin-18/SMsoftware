@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Cotiza tu página web | SMsoftware')
-@section('description', 'Cotiza gratis tu página web o tu servicio técnico con SMsoftware. Respondemos rápido por WhatsApp y correo, y atendemos clientes en toda Colombia.')
+@section('description', 'Cotiza gratis tu página web o tu servicio técnico con SMsoftware. Respondemos en menos de 24 horas por WhatsApp y correo, y atendemos clientes en toda Colombia.')
 
 @section('content')
 <div class="container mx-auto px-6 py-16 max-w-2xl">

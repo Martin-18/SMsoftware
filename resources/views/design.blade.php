@@ -52,7 +52,7 @@
                 <li>✅ Integración con redes sociales</li>
                 <li>✅ Botón de contacto directo</li>
                 <li>✅ Certificado SSL (candado de seguridad)</li>
-                <li>✅ Pago inicial de dominio y hosting</li>
+                <li>✅ Compra del dominio y primer mes de hosting</li>
                 <li>✅ Entrega en 2 a 3 días</li>
             </ul>
             <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20Plan%20Básico%20de%20Diseño"

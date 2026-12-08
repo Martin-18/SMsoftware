@@ -50,5 +50,17 @@ return [
             'url' => 'https://smsoftware.lat/servicio7/',
             'imagen' => 'images/portafolio/servicio7.webp',
         ],
+        [
+            'nombre' => 'Dr. John Jairo Duque Ossman',
+            'especialidad' => 'Endocrinología',
+            'url' => 'https://smsoftware.lat/servicio8/',
+            'imagen' => 'images/portafolio/servicio8.webp',
+        ],
+        [
+            'nombre' => 'Dra. Carolina Peláez Alzate',
+            'especialidad' => 'Odontología integral y estética facial',
+            'url' => 'https://smsoftware.lat/servicio9/',
+            'imagen' => 'images/portafolio/servicio9.webp',
+        ],
     ],
 ];

@@ -10,11 +10,22 @@ test('the admin sees every demo of the portfolio with its link', function () {
     $response->assertOk()
         ->assertSee('Dra. Susana Restrepo')
         ->assertSee('Dalú Odontología Integral')
-        ->assertSee('Dra. Yessica Gutiérrez')
+        ->assertSee('Dr. John Jairo Duque Ossman')
+        ->assertSee('Dra. Carolina Peláez Alzate')
         ->assertSee('https://smsoftware.lat/servicio1/', false)
-        ->assertSee('https://smsoftware.lat/servicio7/', false);
+        ->assertSee('https://smsoftware.lat/servicio9/', false);
 
-    expect(config('portafolio.demos'))->toHaveCount(7);
+    expect(config('portafolio.demos'))->toHaveCount(9);
+});
+
+test('the portfolio shows the demos in order, from servicio1 to servicio9', function () {
+    $urls = array_column(config('portafolio.demos'), 'url');
+
+    expect($urls)->toBe(array_map(fn (int $n) => "https://smsoftware.lat/servicio{$n}/", range(1, 9)));
+
+    $this->withSession(['admin_logged_in' => true])
+        ->get(route('portfolio'))
+        ->assertSeeInOrder(array_map(fn (int $n) => "https://smsoftware.lat/servicio{$n}/", range(1, 9)), false);
 });
 
 test('every demo of the portfolio has its screenshot', function () {

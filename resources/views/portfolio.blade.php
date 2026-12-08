@@ -27,7 +27,8 @@
                          class="w-full aspect-[8/5] object-cover object-top transition duration-300 group-hover:scale-[1.02]">
                 </a>
                 <div class="p-6">
-                    <h2 class="text-lg font-bold text-white">{{ $demo['nombre'] }}</h2>
+                    <p class="text-xs font-semibold text-blue-400">Demo {{ $loop->iteration }}</p>
+                    <h2 class="mt-1 text-lg font-bold text-white">{{ $demo['nombre'] }}</h2>
                     <p class="text-sm text-slate-400 mt-1">{{ $demo['especialidad'] }}</p>
                     <a href="{{ $demo['url'] }}" target="_blank" rel="noopener"
                        class="inline-block mt-4 text-sm font-semibold text-blue-400 hover:underline">

@@ -45,7 +45,10 @@
 
         <div class="border-t border-slate-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600">
             <p>&copy; {{ date('Y') }} SMsoftware. Todos los derechos reservados.</p>
-            <a href="{{ route('privacy') }}" class="hover:text-slate-300 transition">Política de tratamiento de datos</a>
+            <nav aria-label="Documentos legales" class="flex flex-wrap justify-center gap-x-4 gap-y-2">
+                <a href="{{ route('terms') }}" class="hover:text-slate-300 transition">Términos del servicio</a>
+                <a href="{{ route('privacy') }}" class="hover:text-slate-300 transition">Política de tratamiento de datos</a>
+            </nav>
             <p>Hecho con ❤️ en el Quindío</p>
         </div>
     </div>

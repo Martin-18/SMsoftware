@@ -77,6 +77,49 @@
 
             navigator.sendBeacon('{{ route('site-events.store', [], false) }}', data);
         });
+
+        // Visita de una persona real: se avisa solo si la página estuvo visible 3 segundos o hubo
+        // desplazamiento, toque o tecla. Los navegadores automatizados y los dispositivos que el
+        // administrador marcó con "No contar este dispositivo" no envían nada.
+        (function () {
+            let noContar = false;
+            try { noContar = localStorage.getItem('sm-no-contar') === '1'; } catch (error) {}
+
+            if (navigator.webdriver || noContar || !navigator.sendBeacon) {
+                return;
+            }
+
+            let enviada = false;
+            let espera = null;
+            const senales = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+
+            const enviar = function () {
+                if (enviada) {
+                    return;
+                }
+                enviada = true;
+                clearTimeout(espera);
+                senales.forEach(function (senal) { window.removeEventListener(senal, enviar); });
+
+                const data = new FormData();
+                data.append('_token', document.querySelector('meta[name="csrf-token"]').content);
+                data.append('type', 'visit');
+                data.append('path', window.location.pathname);
+                data.append('referrer', document.referrer);
+                navigator.sendBeacon('{{ route('site-events.store', [], false) }}', data);
+            };
+
+            const esperarSiEstaVisible = function () {
+                clearTimeout(espera);
+                if (document.visibilityState === 'visible') {
+                    espera = setTimeout(enviar, 3000);
+                }
+            };
+
+            senales.forEach(function (senal) { window.addEventListener(senal, enviar, { passive: true }); });
+            document.addEventListener('visibilitychange', esperarSiEstaVisible);
+            esperarSiEstaVisible();
+        })();
     </script>
 
     @stack('scripts')

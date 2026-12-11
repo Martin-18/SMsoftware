@@ -8,18 +8,16 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\SiteEventController;
 use App\Http\Controllers\SitemapController;
-use App\Http\Middleware\RecordPageVisit;
 use Illuminate\Support\Facades\Route;
 
-// ─── Rutas públicas (cada visita se cuenta de forma anónima)
-Route::middleware(RecordPageVisit::class)->group(function () {
-    Route::get('/', fn () => view('main'))->name('home');
-    Route::get('/diseno', [ServiceController::class, 'design'])->name('design');
-    Route::get('/ciberseguridad', [ServiceController::class, 'cybersecurity'])->name('cybersecurity');
-    Route::get('/servicios-tecnicos', [ServiceController::class, 'technicalServices'])->name('technical.services');
-    Route::get('/contacto', [ContactController::class, 'show'])->name('contact');
-    Route::view('/politica-de-datos', 'privacy')->name('privacy');
-});
+// ─── Rutas públicas (las visitas las avisa el navegador cuando hay una persona: ver layouts/app)
+Route::get('/', fn () => view('main'))->name('home');
+Route::get('/diseno', [ServiceController::class, 'design'])->name('design');
+Route::get('/ciberseguridad', [ServiceController::class, 'cybersecurity'])->name('cybersecurity');
+Route::get('/servicios-tecnicos', [ServiceController::class, 'technicalServices'])->name('technical.services');
+Route::get('/contacto', [ContactController::class, 'show'])->name('contact');
+Route::view('/politica-de-datos', 'privacy')->name('privacy');
+Route::view('/terminos', 'terms')->name('terms');
 
 Route::post('/contacto', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,1');
 Route::post('/estadisticas/evento', [SiteEventController::class, 'store'])->name('site-events.store')->middleware('throttle:30,1');

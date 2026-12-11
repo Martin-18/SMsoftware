@@ -9,6 +9,7 @@
         'servicios-tecnicos' => 'Servicios técnicos',
         'contacto' => 'Contacto',
         'politica-de-datos' => 'Política de datos',
+        'terminos' => 'Términos del servicio',
     ];
 
     $graph = [

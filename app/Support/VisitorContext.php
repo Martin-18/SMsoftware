@@ -20,7 +20,9 @@ class VisitorContext
     private const BOT_PATTERNS = [
         'bot', 'crawl', 'spider', 'slurp', 'curl', 'wget', 'python', 'headless', 'lighthouse',
         'facebookexternalhit', 'whatsapp/', 'go-http', 'java/', 'okhttp', 'guzzlehttp', 'axios',
-        'node-fetch', 'uptime', 'monitor',
+        'node-fetch', 'uptime', 'monitor', 'google-', 'mediapartners', 'preview', 'pagespeed',
+        'gtmetrix', 'pingdom', 'scanner', 'phantomjs', 'puppeteer', 'playwright', 'selenium',
+        'electron', 'httpclient', 'libwww', 'scrapy', 'feedfetcher',
     ];
 
     /**
@@ -70,11 +72,15 @@ class VisitorContext
     /**
      * Cómo entró el visitante al sitio; null cuando navega de una página propia a otra.
      *
+     * Las visitas las avisa el navegador, así que su origen llega en $referrer (document.referrer);
+     * sin él se usa la cabecera Referer de la petición.
+     *
      * @return 'directo'|'google'|'whatsapp'|'instagram'|'facebook'|'otro'|null
      */
-    public function source(): ?string
+    public function source(?string $referrer = null): ?string
     {
-        $refererHost = Str::lower((string) parse_url((string) $this->request->headers->get('referer'), PHP_URL_HOST));
+        $referrer ??= (string) $this->request->headers->get('referer');
+        $refererHost = Str::lower((string) parse_url($referrer, PHP_URL_HOST));
 
         if ($refererHost === '') {
             return 'directo';

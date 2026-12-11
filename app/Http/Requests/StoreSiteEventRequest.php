@@ -25,9 +25,11 @@ class StoreSiteEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'type' => ['required', 'string', Rule::in([SiteEvent::TYPE_WHATSAPP, SiteEvent::TYPE_AVISAME])],
+            'type' => ['required', 'string', Rule::in([SiteEvent::TYPE_VISIT, SiteEvent::TYPE_WHATSAPP, SiteEvent::TYPE_AVISAME])],
             'path' => ['required', 'string', 'max:255', 'regex:/^\/[^\s<>"\']*$/'],
             'label' => ['nullable', 'string', 'max:100'],
+            // document.referrer del navegador: de dónde llegó la persona (solo para visitas).
+            'referrer' => ['nullable', 'string', 'max:2048'],
         ];
     }
 }

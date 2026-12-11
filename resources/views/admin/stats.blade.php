@@ -32,7 +32,14 @@
     <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
         <div>
             <h1 class="text-3xl font-bold text-white">Estadísticas</h1>
-            <p class="text-sm text-slate-400 mt-1">Datos anónimos: sin cookies ni direcciones IP. Tus visitas como administrador no se cuentan.</p>
+            <p class="text-sm text-slate-400 mt-1">Solo cuentan personas reales: la página tuvo que estar visible unos segundos o tener desplazamiento. Sin cookies ni direcciones IP.</p>
+            <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+                <span id="estado-dispositivo" class="text-slate-400">Este dispositivo se cuenta en las visitas.</span>
+                <button type="button" id="no-contar-dispositivo"
+                        class="rounded-lg bg-slate-800 px-3 py-1.5 font-semibold text-slate-200 transition hover:bg-slate-700">
+                    No contar este dispositivo
+                </button>
+            </div>
         </div>
 
         <div class="flex gap-2 text-sm font-semibold">
@@ -163,3 +170,33 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // "No contar este dispositivo": guarda una marca solo en este navegador; las páginas públicas la leen y no avisan visitas.
+    (function () {
+        const boton = document.getElementById('no-contar-dispositivo');
+        const estado = document.getElementById('estado-dispositivo');
+
+        const pintar = function () {
+            let excluido = false;
+            try { excluido = localStorage.getItem('sm-no-contar') === '1'; } catch (error) {}
+            estado.textContent = excluido ? 'Este dispositivo no se cuenta en las visitas.' : 'Este dispositivo se cuenta en las visitas.';
+            boton.textContent = excluido ? 'Volver a contar este dispositivo' : 'No contar este dispositivo';
+        };
+
+        boton.addEventListener('click', function () {
+            try {
+                if (localStorage.getItem('sm-no-contar') === '1') {
+                    localStorage.removeItem('sm-no-contar');
+                } else {
+                    localStorage.setItem('sm-no-contar', '1');
+                }
+            } catch (error) {}
+            pintar();
+        });
+
+        pintar();
+    })();
+</script>
+@endpush

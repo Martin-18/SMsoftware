@@ -17,10 +17,10 @@ test('public pages can be indexed by search engines', function (string $routeNam
     $response = $this->get(route($routeName));
 
     $response->assertOk()->assertHeaderMissing('X-Robots-Tag');
-})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy']);
+})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy', 'terms']);
 
 test('each public page has its own title and description', function () {
-    $pages = collect(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy'])
+    $pages = collect(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy', 'terms'])
         ->map(function (string $routeName): array {
             $html = $this->get(route($routeName))->assertOk()->getContent();
             preg_match('/<title>(.*?)<\/title>/s', $html, $title);
@@ -29,8 +29,8 @@ test('each public page has its own title and description', function () {
             return ['title' => trim($title[1] ?? ''), 'description' => $description[1] ?? ''];
         });
 
-    expect($pages->pluck('title')->filter()->unique())->toHaveCount(6)
-        ->and($pages->pluck('description')->filter()->unique())->toHaveCount(6);
+    expect($pages->pluck('title')->filter()->unique())->toHaveCount(7)
+        ->and($pages->pluck('description')->filter()->unique())->toHaveCount(7);
 });
 
 test('the home page title shows the starting price', function () {
@@ -147,6 +147,7 @@ test('the sitemap lists every public page and nothing private', function () {
         'https://smsoftware.lat/ciberseguridad',
         'https://smsoftware.lat/contacto',
         'https://smsoftware.lat/politica-de-datos',
+        'https://smsoftware.lat/terminos',
     ])->and($response->getContent())->not->toContain('admin');
 });
 
@@ -186,7 +187,7 @@ test('headings never skip a level', function (string $routeName) {
         expect($level)->toBeLessThanOrEqual($previous + 1, "Un h{$level} viene después de un h{$previous} en {$routeName}");
         $previous = $level;
     }
-})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy']);
+})->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy', 'terms']);
 
 test('the whatsapp chat buttons have accessible names', function () {
     $response = $this->get(route('home'));

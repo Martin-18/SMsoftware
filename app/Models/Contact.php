@@ -2,14 +2,22 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasPublicId;
 use Database\Factories\ContactFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Prunable;
 
 class Contact extends Model
 {
     /** @use HasFactory<ContactFactory> */
-    use HasFactory;
+    use HasFactory, HasPublicId, Prunable;
+
+    /**
+     * Meses que se guarda un mensaje del formulario (política de datos, punto 6).
+     */
+    public const RETENTION_MONTHS = 12;
 
     protected $fillable = [
         'name',
@@ -35,5 +43,15 @@ class Contact extends Model
             'servicios_tecnicos' => 'Servicios Técnicos',
             default => 'Otro',
         };
+    }
+
+    /**
+     * Mensajes que "php artisan model:prune" borra: los de más de 12 meses (tarea diaria en cPanel).
+     *
+     * @return Builder<static>
+     */
+    public function prunable(): Builder
+    {
+        return static::where('created_at', '<=', now()->subMonths(self::RETENTION_MONTHS));
     }
 }

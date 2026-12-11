@@ -4,21 +4,6 @@ use App\Mail\ContactNotification;
 use App\Models\Contact;
 use Illuminate\Support\Facades\Mail;
 
-/**
- * @return array<string, string>
- */
-function validContactData(array $overrides = []): array
-{
-    return array_merge([
-        'name' => 'Carlos Gómez',
-        'email' => 'carlos.gomez@gmail.com',
-        'phone' => '300 123 4567',
-        'service_interest' => 'servicios_tecnicos',
-        'message' => 'Necesito mantenimiento para tres computadores de mi oficina.',
-        'privacy' => '1',
-    ], $overrides);
-}
-
 test('the contact form shows the privacy notice and consent checkbox', function () {
     $this->get(route('contact'))
         ->assertSee('este formulario recoge tus datos personales')

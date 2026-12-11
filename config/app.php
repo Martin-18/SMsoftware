@@ -14,7 +14,9 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    // Contraseña del panel: mejor ADMIN_PASSWORD_HASH (se crea con "php artisan admin:hash"); ADMIN_PASSWORD queda solo de respaldo.
     'admin_password' => env('ADMIN_PASSWORD'),
+    'admin_password_hash' => env('ADMIN_PASSWORD_HASH'),
 
     /*
     |--------------------------------------------------------------------------

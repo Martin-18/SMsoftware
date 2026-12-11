@@ -1,0 +1,15 @@
+# Carpeta de imágenes subidas: aquí nunca se ejecuta código.
+# Si alguien lograra subir un archivo .php disfrazado, el servidor no lo correría.
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pht|phps|cgi|pl|py|sh|asp|aspx|jsp|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

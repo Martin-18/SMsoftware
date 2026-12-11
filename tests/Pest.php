@@ -48,3 +48,20 @@ function something()
 {
     // ..
 }
+
+/**
+ * Datos válidos del formulario de contacto (los usan varias pruebas).
+ *
+ * @return array<string, string>
+ */
+function validContactData(array $overrides = []): array
+{
+    return array_merge([
+        'name' => 'Carlos Gómez',
+        'email' => 'carlos.gomez@gmail.com',
+        'phone' => '300 123 4567',
+        'service_interest' => 'servicios_tecnicos',
+        'message' => 'Necesito mantenimiento para tres computadores de mi oficina.',
+        'privacy' => '1',
+    ], $overrides);
+}

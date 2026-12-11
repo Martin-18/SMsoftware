@@ -1,20 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Portafolio de páginas web | SMsoftware')
-@section('description', 'Páginas web que SMsoftware ha diseñado para profesionales de la salud en Armenia, Quindío.')
+@section('title', 'Demos | Panel SMsoftware')
+@section('description', 'Demos de páginas web hechas para clientes posibles de SMsoftware.')
 
 @section('content')
 <div class="container mx-auto px-6 py-12">
+    <x-admin-nav />
 
-    {{-- Aviso: mientras el portafolio muestre demos, solo se ve con la sesión de admin --}}
+    {{-- Aviso: las demos usan fotos de clientes posibles; solo se ven con la sesión de admin --}}
     <p class="max-w-3xl mx-auto mb-10 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-center text-sm text-amber-200">
         🔒 Vista privada: solo la ves porque iniciaste sesión como administrador. No aparece en el menú ni en Google.
     </p>
 
     <section class="mb-14 text-center">
-        <h1 class="text-4xl font-bold mb-6 text-white">Portafolio</h1>
+        <h1 class="text-4xl font-bold mb-6 text-white">Demos</h1>
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
-            Páginas web que hemos diseñado para odontólogos y clínicas de Armenia, Quindío.
+            Páginas de muestra que hicimos para odontólogos y médicos de Armenia, Quindío. No se publican sin su permiso.
         </p>
     </section>
 

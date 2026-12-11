@@ -9,7 +9,7 @@
     <p class="text-xs font-semibold tracking-widest uppercase text-blue-400">Ley 1581 de 2012</p>
     <h1 class="text-4xl font-bold text-white mt-3 mb-10">Política de tratamiento de datos personales</h1>
 
-    <div class="space-y-10 text-slate-300 leading-relaxed">
+    <div class="space-y-10 text-slate-300 leading-relaxed max-w-[58ch] text-pretty">
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">1. Responsable del tratamiento</h2>
             <p><strong class="text-white">SMsoftware</strong>, nombre comercial en proceso de registro, con domicilio en Armenia, Quindío, Colombia.</p>
@@ -63,7 +63,7 @@
 
         <p>Las condiciones de nuestros servicios están en los <a href="{{ route('terms') }}" class="text-blue-400 hover:underline">Términos del servicio</a>.</p>
 
-        <p class="text-sm text-slate-500">Vigente desde el 2 de diciembre de 2026. Última actualización: 10 de diciembre de 2026.</p>
+        <p class="text-sm text-slate-400">Vigente desde el 2 de diciembre de 2026. Última actualización: 10 de diciembre de 2026.</p>
     </div>
 </div>
 @endsection

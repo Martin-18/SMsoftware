@@ -20,6 +20,7 @@
         <p class="text-lg text-slate-400 max-w-2xl mx-auto">
             Instalación de programas, formateo, actualización de software y mantenimiento de computadores y portátiles.
             Vamos hasta tu casa u oficina en Armenia, Quindío, y dejamos tu equipo funcionando como nuevo.
+            Si prefieres traer el equipo, escríbenos y acordamos el lugar.
         </p>
     </section>
 
@@ -28,69 +29,62 @@
 
         {{-- Instalación de Programas --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 hover:shadow-md transition">
-            <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
-                💻
-            </div>
+            <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="monitor" class="h-7 w-7" /></div>
             <h2 class="text-xl font-bold text-white mb-2">Instalación de Programas</h2>
             <p class="text-sm text-slate-400 mb-4">Instalación profesional de software y herramientas.</p>
-            <p class="text-3xl font-black text-blue-600">$40.000 COP</p>
-            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
-            <ul class="text-sm text-slate-400 space-y-3 mb-8">
-                <li>📦 Instalación de Office y suites ofimáticas</li>
-                <li>🎨 Software de diseño y edición</li>
-                <li>🛡️ Antivirus y seguridad</li>
-                <li>💿 Formateo e instalación de Windows</li>
-                <li>⚙️ Configuración personalizada</li>
-                <li>⏱️ Listo el mismo día</li>
+            <p class="text-3xl font-black text-blue-400">$40.000 COP</p>
+            <p class="text-sm text-slate-400 mt-1 mb-6">+ $20.000 si vamos a tu casa u oficina</p>
+            <ul class="text-sm text-slate-300 space-y-3 mb-8">
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Instalación de Office y suites ofimáticas</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Software de diseño y edición</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Antivirus y seguridad</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Formateo e instalación de Windows</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Configuración personalizada</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Listo el mismo día</span></li>
             </ul>
-            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Instalación%20de%20Programas"
-               class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Solicitar Servicio
+            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Instalación%20de%20Programas" target="_blank" rel="noopener"
+               class="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-500 transition">
+                <x-icon name="whatsapp" class="h-5 w-5" />Pedir por WhatsApp
             </a>
         </div>
 
         {{-- Actualización de Software --}}
-        <div class="bg-slate-900 p-8 rounded-2xl shadow-lg border-2 border-blue-500 relative">
-            <span class="absolute top-0 right-8 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-b-lg">POPULAR</span>
-            <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
-                🔄
-            </div>
+        <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 hover:shadow-md transition">
+            <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="refresh" class="h-7 w-7" /></div>
             <h2 class="text-xl font-bold text-white mb-2">Actualización de Software</h2>
             <p class="text-sm text-slate-400 mb-4">Mantén tu equipo al día con las últimas versiones.</p>
-            <p class="text-3xl font-black text-blue-600">$20.000 COP</p>
-            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
-            <ul class="text-sm text-slate-400 space-y-3 mb-8">
-                <li>🌐 Actualización de Windows y drivers</li>
-                <li>📱 Actualización de aplicaciones</li>
-                <li>🔧 Optimización de rendimiento</li>
-                <li>📋 Reporte de actualizaciones</li>
-                <li>⏱️ Listo el mismo día</li>
+            <p class="text-3xl font-black text-blue-400">$20.000 COP</p>
+            <p class="text-sm text-slate-400 mt-1 mb-6">+ $20.000 si vamos a tu casa u oficina</p>
+            <ul class="text-sm text-slate-300 space-y-3 mb-8">
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Actualización de Windows y drivers</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Actualización de aplicaciones</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Optimización de rendimiento</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Reporte de actualizaciones</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Listo el mismo día</span></li>
             </ul>
-            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Actualización%20de%20Software"
-               class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Solicitar Servicio
+            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Actualización%20de%20Software" target="_blank" rel="noopener"
+               class="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-500 transition">
+                <x-icon name="whatsapp" class="h-5 w-5" />Pedir por WhatsApp
             </a>
         </div>
 
         {{-- Mantenimiento de Equipos --}}
         <div class="bg-slate-900 p-8 rounded-2xl shadow-sm border border-slate-800 hover:shadow-md transition">
-            <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-2xl mb-6">
-                🔧
-            </div>
+            <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="wrench" class="h-7 w-7" /></div>
             <h2 class="text-xl font-bold text-white mb-2">Mantenimiento de Equipos</h2>
             <p class="text-sm text-slate-400 mb-4">Mantenimiento preventivo y correctivo de computadores.</p>
-            <p class="text-3xl font-black text-blue-600">$100.000 COP</p>
-            <p class="text-xs text-slate-400 mt-1 mb-6">+ domicilio $20.000 (opcional)</p>
-            <ul class="text-sm text-slate-400 space-y-3 mb-8">
-                <li>🧹 Limpieza física de hardware</li>
-                <li>🔍 Diagnóstico de problemas</li>
-                <li>⚡ Optimización de sistema</li>
-                <li>💾 Recuperación de datos según diagnóstico</li>
-                <li>⏱️ 24 a 48 horas</li>
+            <p class="text-3xl font-black text-blue-400">$100.000 COP</p>
+            <p class="text-sm text-slate-400 mt-1 mb-6">+ $20.000 si vamos a tu casa u oficina</p>
+            <ul class="text-sm text-slate-300 space-y-3 mb-8">
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Limpieza física de hardware</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Diagnóstico de problemas</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Optimización de sistema</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>Recuperación de datos según diagnóstico</span></li>
+                <li class="flex items-start gap-2"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-blue-400" /><span>24 a 48 horas</span></li>
             </ul>
-            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Mantenimiento%20de%20Equipos"
-               class="block text-center bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Solicitar Servicio
+            <a href="https://wa.me/573105341232?text=Hola,%20me%20interesa%20el%20servicio%20de%20Mantenimiento%20de%20Equipos" target="_blank" rel="noopener"
+               class="flex items-center justify-center gap-2 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-500 transition">
+                <x-icon name="whatsapp" class="h-5 w-5" />Pedir por WhatsApp
             </a>
         </div>
     </div>
@@ -120,24 +114,24 @@
         <h2 class="text-3xl font-bold text-center text-white mb-12">¿Por qué elegir nuestros servicios técnicos?</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="text-center p-6">
-                <div class="text-4xl mb-4">🛡️</div>
+                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-blue-400"><x-icon name="shield-check" class="h-6 w-6" /></div>
                 <h3 class="font-bold text-white mb-2">Garantía de 15 Días</h3>
                 <p class="text-sm text-slate-400">15 días de garantía en cada servicio técnico</p>
             </div>
             <div class="text-center p-6">
-                <div class="text-4xl mb-4">⚡</div>
-                <h3 class="font-bold text-white mb-2">Soporte Rápido</h3>
+                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-blue-400"><x-icon name="clock" class="h-6 w-6" /></div>
+                <h3 class="font-bold text-white mb-2">Respuesta rápida</h3>
                 <p class="text-sm text-slate-400">Respuesta en menos de 24 horas por WhatsApp y atención local</p>
             </div>
             <div class="text-center p-6">
-                <div class="text-4xl mb-4">💰</div>
-                <h3 class="font-bold text-white mb-2">Precios Competitivos</h3>
-                <p class="text-sm text-slate-400">Tarifas accesibles adaptadas a tu presupuesto</p>
+                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-blue-400"><x-icon name="tag" class="h-6 w-6" /></div>
+                <h3 class="font-bold text-white mb-2">Precios publicados</h3>
+                <p class="text-sm text-slate-400">Sabes cuánto pagas antes de que lleguemos</p>
             </div>
             <div class="text-center p-6">
-                <div class="text-4xl mb-4">👨‍💻</div>
-                <h3 class="font-bold text-white mb-2">Técnicos Certificados</h3>
-                <p class="text-sm text-slate-400">Personal capacitado con experiencia comprobada</p>
+                <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-800 text-blue-400"><x-icon name="map-pin" class="h-6 w-6" /></div>
+                <h3 class="font-bold text-white mb-2">A domicilio en Armenia</h3>
+                <p class="text-sm text-slate-400">Vamos a tu casa u oficina en Armenia, Quindío</p>
             </div>
         </div>
     </section>

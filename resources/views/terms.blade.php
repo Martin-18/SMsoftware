@@ -9,7 +9,7 @@
     <p class="text-xs font-semibold tracking-widest uppercase text-blue-400">Ley 1480 de 2011</p>
     <h1 class="text-4xl font-bold text-white mt-3 mb-10">Términos del servicio</h1>
 
-    <div class="space-y-10 text-slate-300 leading-relaxed">
+    <div class="space-y-10 text-slate-300 leading-relaxed max-w-[58ch] text-pretty">
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">1. Quiénes somos</h2>
             <p><strong class="text-white">SMsoftware</strong> (nombre comercial en proceso de registro) ofrece diseño de páginas web y soporte técnico, con domicilio en Armenia, Quindío, Colombia.</p>
@@ -30,7 +30,7 @@
             <h2 class="text-xl font-semibold text-white">3. Precios y pagos</h2>
             <ul class="list-disc pl-5 space-y-1">
                 <li>Los precios están en pesos colombianos, como aparecen en la página.</li>
-                <li>Diseño web: pagas 50 % para empezar y 50 % al entregar, por transferencia o Nequi.</li>
+                <li>Diseño web: pagas 50&nbsp;% para empezar y 50&nbsp;% al entregar, por transferencia o Nequi.</li>
                 <li>El precio del plan de diseño incluye la compra del dominio y el primer mes de hosting.</li>
                 <li>Desde el segundo mes, para mantener la página en línea, el Plan Mensual cuesta $150.000 y se paga por adelantado cada mes.</li>
                 <li>Si un mes no se paga dentro de los 5 días siguientes a la fecha de pago, la página se suspende hasta que se pague.</li>
@@ -65,6 +65,7 @@
                 <li>Tu página sigue publicada hasta el último día del mes que ya pagaste.</li>
                 <li>No hay reembolso del mes en curso.</li>
                 <li>Después bajamos la página y el servicio termina: dejamos de alojarla, actualizarla, hacerle copias de seguridad y renovar el dominio.</li>
+                <li>Si tu plan incluye el correo con tu dominio, ese correo también se cierra ese día; te avisamos antes para que guardes tus mensajes.</li>
                 <li>Si nos la pides dentro de los 30 días siguientes, te enviamos una copia de los archivos de tu página (textos, imágenes y código).</li>
                 <li>A los 30 días borramos para siempre los archivos, las copias y los datos de los formularios de tu página.</li>
             </ul>
@@ -72,7 +73,7 @@
 
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">8. Cancelación del diseño antes de la entrega</h2>
-            <p>Si cancelas después de que empezamos, el anticipo del 50 % cubre el trabajo ya hecho y no se devuelve. Si aún no habíamos empezado, aplica el derecho de retracto del punto 6.</p>
+            <p>Si cancelas después de que empezamos, el anticipo del 50&nbsp;% cubre el trabajo ya hecho y no se devuelve. Si aún no habíamos empezado, aplica el derecho de retracto del punto 6.</p>
         </section>
 
         <section class="space-y-3">
@@ -99,7 +100,7 @@
             <p>Podemos actualizar estos términos; la versión vigente es la publicada aquí con su fecha. Se rigen por la ley colombiana. Puedes presentar quejas ante la Superintendencia de Industria y Comercio (SIC).</p>
         </section>
 
-        <p class="text-sm text-slate-500">Vigentes desde el 10 de diciembre de 2026.</p>
+        <p class="text-sm text-slate-400">Vigentes desde el 10 de diciembre de 2026.</p>
     </div>
 </div>
 @endsection

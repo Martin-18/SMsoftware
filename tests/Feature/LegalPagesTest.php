@@ -8,7 +8,7 @@ test('the terms page explains prices, cancellation and the right of withdrawal',
     $this->get(route('terms'))
         ->assertOk()
         ->assertSee('Términos del servicio')
-        ->assertSee('50 % para empezar y 50 % al entregar')
+        ->assertSee('50&nbsp;% para empezar y 50&nbsp;% al entregar', false)
         ->assertSee('dentro de los 5 días siguientes a la fecha de pago')
         ->assertSee('Derecho de retracto')
         ->assertSee('5 días hábiles')

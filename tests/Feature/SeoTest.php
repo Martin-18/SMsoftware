@@ -189,12 +189,12 @@ test('headings never skip a level', function (string $routeName) {
     }
 })->with(['home', 'design', 'cybersecurity', 'technical.services', 'contact', 'privacy', 'terms']);
 
-test('the whatsapp chat buttons have accessible names', function () {
+test('the floating whatsapp button has an accessible name', function () {
     $response = $this->get(route('home'));
 
     $response->assertOk()
-        ->assertSee('id="whatsapp-toggle" aria-label="Abrir chat de WhatsApp"', false)
-        ->assertSee('id="whatsapp-close" aria-label="Cerrar chat de WhatsApp"', false);
+        ->assertSee('id="whatsapp-float"', false)
+        ->assertSee('aria-label="Escribir a SMsoftware por WhatsApp. Responde en menos de 24 horas"', false);
 });
 
 test('home page service links say where they lead', function () {

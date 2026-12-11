@@ -2,73 +2,78 @@
 
 @section('content')
 
-{{-- ─── Hero ──────────────────────────────────────────────────────────────── --}}
-<section class="bg-slate-950 text-white py-24 overflow-hidden ">
+@php
+    $whatsapp = fn (string $texto): string => 'https://wa.me/573105341232?text='.rawurlencode($texto);
+@endphp
+
+{{-- ─── Hero: lo que vendemos, el precio y las páginas de ejemplo como prueba ─── --}}
+<section class="bg-slate-950 text-white py-16 md:py-24 overflow-hidden">
     <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
 
-        {{-- Texto --}}
-        <div class="md:w-1/2 animate-on-scroll">
-            <span class="inline-block bg-blue-600/20 text-blue-400 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full mb-6">
-                Desde Armenia, Quindío, para toda Colombia · 100 % remoto
-            </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight">
-                Páginas web<br>
-                <span class="text-blue-500">profesionales</span><br>
-                para tu negocio
+        {{-- Texto (sin animación: se ve apenas carga) --}}
+        <div class="md:w-1/2">
+            <p class="text-sm font-semibold text-blue-400 mb-4">Armenia, Quindío · páginas para toda Colombia</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-balance">
+                Tu negocio con página web propia, <span class="text-blue-400">desde $499.000</span>
             </h1>
-            <p class="text-lg text-slate-300 mb-10 max-w-lg">
-                En SMsoftware diseñamos tu página web desde $499.000, mucho más barato que el mercado, y te damos soporte técnico para tus equipos. Trabajamos de forma remota con negocios de cualquier ciudad de Colombia.
+            <p class="text-lg text-slate-300 mb-8 max-w-lg text-pretty">
+                Diseñamos páginas para consultorios, spas, glampings y tiendas, listas en 2 a 5 días.
+                Y en Armenia arreglamos tus computadores a domicilio.
             </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="{{ route('contact') }}"
-                   class="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-8 rounded-lg transition">
-                    Solicitar cotización
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="{{ $whatsapp('Hola, quiero una página web para mi negocio') }}" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    <x-icon name="whatsapp" class="h-5 w-5" />Escríbenos por WhatsApp
                 </a>
-                <a href="https://wa.me/573105341232?text=Hola,%20deseo%20información%20sobre%20SMsoftware"
-                   target="_blank"
-                   class="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-8 rounded-lg transition">
-                    WhatsApp
+                <a href="{{ route('design') }}"
+                   class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg transition">
+                    Ver planes y precios
                 </a>
             </div>
+            <p class="mt-4 text-sm text-slate-400">¿Prefieres dejar un mensaje? <a href="{{ route('contact') }}" class="font-semibold text-blue-400 hover:text-blue-300 underline underline-offset-4">Usa el formulario</a>.</p>
         </div>
 
-        {{-- Ilustración SVG (sin imágenes externas) --}}
-        <div class="md:w-1/2 flex justify-center animate-on-scroll delay-200">
-            <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-md opacity-90">
-                <!-- Monitor -->
-                <rect x="60" y="30" width="300" height="190" rx="14" fill="#1e40af" opacity=".25"/>
-                <rect x="72" y="44" width="276" height="162" rx="8" fill="#1e3a8a"/>
-                <!-- Pantalla código -->
-                <rect x="85" y="58" width="130" height="12" rx="4" fill="#3b82f6" opacity=".7"/>
-                <rect x="85" y="78" width="100" height="8" rx="3" fill="#64748b"/>
-                <rect x="85" y="93" width="145" height="8" rx="3" fill="#64748b" opacity=".5"/>
-                <rect x="85" y="108" width="80" height="8" rx="3" fill="#3b82f6" opacity=".5"/>
-                <rect x="85" y="123" width="120" height="8" rx="3" fill="#64748b" opacity=".4"/>
-                <rect x="85" y="138" width="60" height="8" rx="3" fill="#22c55e" opacity=".6"/>
-                <rect x="85" y="153" width="110" height="8" rx="3" fill="#64748b" opacity=".3"/>
-                <!-- Panel derecho -->
-                <rect x="232" y="58" width="104" height="148" rx="6" fill="#0f172a" opacity=".6"/>
-                <rect x="242" y="72" width="40" height="40" rx="20" fill="#3b82f6" opacity=".4"/>
-                <text x="252" y="97" fill="#93c5fd" font-size="14" font-family="monospace">SM</text>
-                <rect x="242" y="120" width="84" height="6" rx="3" fill="#334155"/>
-                <rect x="242" y="134" width="60" height="6" rx="3" fill="#334155" opacity=".6"/>
-                <rect x="242" y="148" width="72" height="6" rx="3" fill="#334155" opacity=".4"/>
-                <rect x="242" y="168" width="84" height="24" rx="6" fill="#3b82f6" opacity=".7"/>
-                <text x="260" y="185" fill="white" font-size="9" font-family="sans-serif">Contactar</text>
-                <!-- Base monitor -->
-                <rect x="185" y="220" width="50" height="12" rx="4" fill="#334155"/>
-                <rect x="160" y="232" width="100" height="8" rx="4" fill="#334155"/>
-                <!-- Escudo seguridad -->
-                <path d="M340 80 L360 90 L360 115 Q360 128 340 135 Q320 128 320 115 L320 90 Z" fill="#3b82f6" opacity=".3"/>
-                <path d="M340 80 L360 90 L360 115 Q360 128 340 135 Q320 128 320 115 L320 90 Z" stroke="#3b82f6" stroke-width="2"/>
-                <path d="M332 107 L338 113 L350 98" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        {{-- Prueba de trabajo: dos páginas de ejemplo en celulares --}}
+        <div class="md:w-1/2 w-full">
+            <a href="{{ route('design') }}#portafolio" class="group relative mx-auto block h-[400px] w-full max-w-md sm:h-[470px]" aria-label="Ver las páginas de ejemplo en el portafolio">
+                <span class="absolute left-2 top-10 w-[47%] overflow-hidden rounded-[1.75rem] border-[6px] border-slate-700 bg-slate-800 shadow-2xl transition duration-300 group-hover:-translate-y-1">
+                    <img src="{{ asset('images/ejemplos/ejemplo-spa-movil.webp') }}" width="390" height="780" alt="Página de ejemplo de un spa en Armenia vista en un celular" class="block h-auto w-full" fetchpriority="high">
+                </span>
+                <span class="absolute right-2 top-0 w-[47%] overflow-hidden rounded-[1.75rem] border-[6px] border-slate-700 bg-slate-800 shadow-2xl transition duration-300 group-hover:-translate-y-1">
+                    <img src="{{ asset('images/ejemplos/ejemplo-glamping-movil.webp') }}" width="390" height="780" alt="Página de ejemplo de un glamping en Salento vista en un celular" class="block h-auto w-full" fetchpriority="high">
+                </span>
+            </a>
         </div>
     </div>
 </section>
 
+{{-- ─── Precios: lo primero que pregunta un cliente ─────────────────────────── --}}
+<section id="precios" class="py-16 bg-slate-900" aria-labelledby="precios-titulo">
+    <div class="container mx-auto px-6 max-w-5xl">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <h2 id="precios-titulo" class="text-3xl font-bold text-white text-balance">Planes de página web</h2>
+            <a href="{{ route('design') }}" class="inline-flex items-center gap-1 py-2 text-sm font-semibold text-blue-400 hover:text-blue-300">Ver qué incluye cada plan <x-icon name="arrow-right" class="h-4 w-4" /></a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            @foreach ([
+                ['Básico', '$499.000', 'Lista en 2 a 3 días', 'Para vender por Instagram o WhatsApp'],
+                ['Intermedio', '$799.000', 'Lista en 3 a 4 días', 'Para tiendas y portafolios'],
+                ['Premium', '$1.199.000', 'Lista en 4 a 5 días', 'Para consultorios, spas y hoteles'],
+            ] as [$plan, $precio, $dias, $para])
+                <a href="{{ route('design') }}" class="block rounded-2xl border border-slate-800 bg-slate-950 p-6 transition hover:border-blue-600">
+                    <p class="text-sm font-semibold text-slate-300">Plan {{ $plan }}</p>
+                    <p class="mt-2 text-3xl font-black text-white">{{ $precio }}</p>
+                    <p class="mt-2 text-sm text-slate-400">{{ $para }}</p>
+                    <p class="mt-1 text-sm text-slate-400">{{ $dias }}</p>
+                </a>
+            @endforeach
+        </div>
+        <p class="mt-6 text-sm text-slate-400 text-pretty">+ $150.000/mes desde el 2.º mes con hosting, dominio y cambios pequeños. Pagas 50 % al empezar y 50 % al entregar.</p>
+    </div>
+</section>
+
 {{-- ─── Servicios ─────────────────────────────────────────────────────────── --}}
-<section class="py-20 bg-slate-900 " id="servicios">
+<section class="py-20 bg-slate-950" id="servicios">
     <div class="container mx-auto px-6">
         <h2 class="text-3xl font-bold text-center text-white mb-4 animate-on-scroll">Nuestros Servicios</h2>
         <p class="text-center text-slate-400 mb-14 max-w-xl mx-auto animate-on-scroll delay-100">
@@ -77,68 +82,39 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {{-- Diseño --}}
-            <div class="group bg-slate-800 hover:bg-blue-700 border border-slate-700 hover:border-blue-500 rounded-2xl p-8 transition-all duration-300 animate-on-scroll card-hover-effect">
-                <div class="w-14 h-14 bg-blue-100 group-hover:bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-6 transition">
-                    🖥️
-                </div>
-                <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Diseño Web</h3>
-                <p class="text-slate-400 group-hover:text-blue-100 text-sm leading-relaxed mb-6 transition">
-                    Diseño de páginas web corporativas, landing pages y tiendas online desde $499.000. Rápidas, adaptables al celular y fáciles de administrar.
+            <div class="bg-slate-900 border border-slate-800 hover:border-blue-600 rounded-2xl p-8 transition animate-on-scroll card-hover-effect">
+                <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="monitor" class="h-7 w-7" /></div>
+                <h3 class="text-xl font-bold text-white mb-3">Diseño Web</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Páginas para negocios, landing pages y catálogos desde $499.000. Rápidas, adaptadas al celular y con botón de WhatsApp.
                 </p>
-                <a href="{{ route('design') }}"
-                   class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
+                <a href="{{ route('design') }}" class="inline-flex min-h-11 items-center text-blue-400 hover:text-blue-300 font-semibold text-sm hover:underline">
                     Ver planes de páginas web →
                 </a>
             </div>
 
             {{-- Ciberseguridad --}}
-            <div class="group bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-slate-600 rounded-2xl p-8 transition-all duration-300 animate-on-scroll delay-200 card-hover-effect">
-                <div class="w-14 h-14 bg-slate-200 group-hover:bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-6 transition">
-                    🛡️
-                </div>
-                <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Ciberseguridad</h3>
-                <p class="text-slate-400 group-hover:text-slate-300 text-sm leading-relaxed mb-6 transition">
-                    Auditorías, protección de infraestructura y cumplimiento normativo para empresas locales.
+            <div class="bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-2xl p-8 transition animate-on-scroll delay-200 card-hover-effect">
+                <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="shield" class="h-7 w-7" /></div>
+                <h3 class="text-xl font-bold text-white mb-3">Ciberseguridad <span class="ml-1 align-middle rounded-full bg-slate-700 px-2 py-0.5 text-xs font-semibold text-slate-200">Muy pronto</span></h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                    Protección de la página, los correos y los equipos de tu negocio.
                 </p>
-                <a href="{{ route('cybersecurity') }}"
-                   class="inline-block text-slate-300 group-hover:text-white font-semibold text-sm hover:underline transition">
+                <a href="{{ route('cybersecurity') }}" class="inline-flex min-h-11 items-center text-slate-300 hover:text-white font-semibold text-sm hover:underline">
                     Ver planes de ciberseguridad →
                 </a>
             </div>
 
             {{-- Servicios Técnicos --}}
-            <div class="group bg-slate-800 hover:bg-blue-700 border border-slate-700 hover:border-blue-500 rounded-2xl p-8 transition-all duration-300 animate-on-scroll delay-200 card-hover-effect">
-                <div class="w-14 h-14 bg-blue-100 group-hover:bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-6 transition">
-                    🔧
-                </div>
-                <h3 class="text-xl font-bold text-white group-hover:text-white mb-3 transition">Servicios Técnicos</h3>
-                <p class="text-slate-400 group-hover:text-blue-100 text-sm leading-relaxed mb-6 transition">
+            <div class="bg-slate-900 border border-slate-800 hover:border-blue-600 rounded-2xl p-8 transition animate-on-scroll delay-200 card-hover-effect">
+                <div class="w-14 h-14 bg-slate-800 text-blue-400 rounded-xl flex items-center justify-center mb-6"><x-icon name="wrench" class="h-7 w-7" /></div>
+                <h3 class="text-xl font-bold text-white mb-3">Servicios Técnicos</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-4">
                     Mantenimiento de computadores y portátiles a domicilio en Armenia: instalación de programas, formateo y actualización de software.
                 </p>
-                <a href="{{ route('technical.services') }}"
-                   class="inline-block text-blue-600 group-hover:text-white font-semibold text-sm hover:underline transition">
+                <a href="{{ route('technical.services') }}" class="inline-flex min-h-11 items-center text-blue-400 hover:text-blue-300 font-semibold text-sm hover:underline">
                     Ver servicios técnicos →
                 </a>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ─── Por qué elegirnos ─────────────────────────────────────────────────── --}}
-<section class="py-16 bg-slate-800 ">
-    <div class="container mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
-            <div>
-                <div class="text-3xl font-black text-blue-500 mb-2 animate-on-scroll">100%</div>
-                <p class="text-sm text-slate-400">Sitios responsive y optimizados para SEO</p>
-            </div>
-            <div>
-                <div class="text-3xl font-black text-blue-500 mb-2 animate-on-scroll delay-100">24h</div>
-                <p class="text-sm text-slate-400">Respondemos tu consulta en menos de 24 horas</p>
-            </div>
-            <div>
-                <div class="text-3xl font-black text-blue-500 mb-2 animate-on-scroll delay-200">Ley 1581</div>
-                <p class="text-sm text-slate-400">Cumplimiento normativo de datos en Colombia</p>
             </div>
         </div>
     </div>
@@ -192,42 +168,20 @@
 </section>
 
 {{-- ─── Preguntas frecuentes ───────────────────────────────────────────────── --}}
-@php
-    $preguntas = [
-        '¿Cuánto se demora mi página web?' => 'Entre 2 y 5 días, según el plan: Básico de 2 a 3 días, Intermedio de 3 a 4 y Premium de 4 a 5. El tiempo cuenta desde que nos envías tu logo, tus fotos y tus textos.',
-        '¿Qué incluye el precio y qué pago después?' => 'El precio del plan incluye el diseño de tu página, la compra del dominio y el primer mes de hosting. Desde el segundo mes, para mantenerla en línea, está el Plan Mensual de $150.000, que cubre el hosting, la renovación del dominio, el mantenimiento y pequeños cambios.',
-        '¿Puedo pedir cambios después de que la página esté lista?' => 'Sí. Antes de publicarla la revisas con nosotros y ajustamos lo necesario. Después, con el Plan Mensual hacemos pequeños cambios de texto e imágenes; los cambios grandes se cotizan aparte.',
-        '¿Trabajan con negocios fuera de Armenia?' => 'Sí. Las páginas web las hacemos 100 % de forma remota para negocios de toda Colombia. El servicio técnico a domicilio sí es solo en Armenia, Quindío.',
-        '¿Cómo es el pago?' => 'Pagas 50 % para empezar y 50 % al entregar, por transferencia o Nequi.',
-    ];
-@endphp
-<section id="preguntas-frecuentes" class="py-20 bg-slate-950" aria-labelledby="preguntas-frecuentes-titulo">
-    <div class="container mx-auto px-6 max-w-3xl">
-        <h2 id="preguntas-frecuentes-titulo" class="text-3xl font-bold text-center text-white mb-4">Preguntas frecuentes</h2>
-        <p class="text-center text-slate-400 mb-10">Las dudas que más nos hacen. Toca una pregunta para ver la respuesta.</p>
-
-        <div class="rounded-2xl border border-slate-800 bg-slate-900 divide-y divide-slate-800">
-            @foreach ($preguntas as $pregunta => $respuesta)
-                <details class="faq">
-                    <summary class="flex cursor-pointer items-center gap-3 px-6 py-5 font-semibold text-white transition-colors hover:text-blue-400">{{ $pregunta }}</summary>
-                    <p class="px-6 pb-6 pl-[3.25rem] text-slate-400 leading-relaxed">{{ $respuesta }}</p>
-                </details>
-            @endforeach
-        </div>
-    </div>
-</section>
+<x-faq bg="bg-slate-950" />
 
 {{-- ─── CTA final ──────────────────────────────────────────────────────────── --}}
-<section class="bg-blue-700 text-white py-20 ">
+<section class="bg-blue-700 text-white py-20">
     <div class="container mx-auto px-6 text-center">
-        <h2 class="text-3xl font-bold mb-4 animate-on-scroll">¿Listo para dar el siguiente paso?</h2>
-        <p class="text-blue-200 mb-8 max-w-lg mx-auto animate-on-scroll delay-100">
-            Cuéntanos tu proyecto hoy y recibe una propuesta sin compromiso.
+        <h2 class="text-3xl font-bold mb-4 text-balance">¿Listo para tener tu página?</h2>
+        <p class="text-blue-100 mb-8 max-w-lg mx-auto text-pretty">
+            Cuéntanos de tu negocio por WhatsApp. Te respondemos en menos de 24 horas.
         </p>
-        <a href="{{ route('contact') }}"
-           class="inline-block bg-slate-100 text-blue-700 font-semibold px-10 py-3 rounded-lg hover:bg-slate-200 transition btn-hover-effect animate-on-scroll">
-            Solicitar cotización gratis
+        <a href="{{ $whatsapp('Hola, quiero una página web para mi negocio') }}" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-white text-green-800 font-semibold px-8 py-3 rounded-lg hover:bg-green-50 transition">
+            <x-icon name="whatsapp" class="h-5 w-5" />Escríbenos por WhatsApp
         </a>
+        <p class="mt-4 text-sm text-blue-100"><a href="{{ route('contact') }}" class="font-semibold underline underline-offset-4 hover:text-white">O déjanos un mensaje con el formulario</a></p>
     </div>
 </section>
 

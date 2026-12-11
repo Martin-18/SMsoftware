@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Las animaciones de entrada solo esconden contenido si el JavaScript corre --}}
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,800&display=swap">
 
     @php
         // Blade ya escapa el texto de @section('title', '...') al guardarlo; se decodifica para escaparlo una sola vez abajo.
@@ -21,10 +25,11 @@
 
 </head>
 <body class="bg-slate-950 text-slate-200 font-sans antialiased flex flex-col min-h-screen">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-3 focus:font-semibold focus:text-white">Ir al contenido</a>
 
     <x-header />
 
-    <main class="flex-grow">
+    <main id="contenido" class="flex-grow" tabindex="-1">
         @yield('content')
     </main>
 

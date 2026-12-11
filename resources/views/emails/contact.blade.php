@@ -30,11 +30,11 @@
             </div>
             <div class="field">
                 <div class="label">Correo</div>
-                <div class="value">{{ $contact->email }}</div>
+                <div class="value">{{ $contact->email ?? 'No lo dio' }}</div>
             </div>
             @if($contact->phone)
             <div class="field">
-                <div class="label">Teléfono</div>
+                <div class="label">WhatsApp</div>
                 <div class="value">{{ $contact->phone }}</div>
             </div>
             @endif

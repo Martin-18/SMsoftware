@@ -9,11 +9,11 @@ use Symfony\Component\HttpFoundation\Response;
 class NoIndexPrivatePages
 {
     /**
-     * Rutas que nunca deben aparecer en buscadores (panel, chequeo técnico y portafolio mientras sea privado).
+     * Rutas que nunca deben aparecer en buscadores (panel, incluidas las demos, y chequeo técnico).
      *
      * @var list<string>
      */
-    private const PRIVATE_PATHS = ['admin', 'admin/*', 'up', 'portafolio'];
+    private const PRIVATE_PATHS = ['admin', 'admin/*', 'up'];
 
     /**
      * Ask search engines not to index or follow private pages.

@@ -30,7 +30,7 @@
             <thead class="bg-slate-800 border-b border-slate-700">
                 <tr>
                     <th class="px-6 py-4 text-sm font-semibold text-slate-300">Nombre</th>
-                    <th class="px-6 py-4 text-sm font-semibold text-slate-300">Correo</th>
+                    <th class="px-6 py-4 text-sm font-semibold text-slate-300">WhatsApp o correo</th>
                     <th class="px-6 py-4 text-sm font-semibold text-slate-300">Interés</th>
                     <th class="px-6 py-4 text-sm font-semibold text-slate-300">Fecha</th>
                     <th class="px-6 py-4 text-sm font-semibold text-slate-300">Estado</th>
@@ -44,10 +44,10 @@
                         <td class="px-6 py-4 font-medium text-white">
                             {{ !$contact->read ? '● ' : '' }}{{ $contact->name }}
                         </td>
-                        <td class="px-6 py-4 text-sm text-slate-400">{{ $contact->email }}</td>
+                        <td class="px-6 py-4 text-sm text-slate-400">{{ $contact->phone ?? $contact->email }}</td>
                         <td class="px-6 py-4">
                             <span class="text-xs font-semibold px-2 py-1 rounded-full
-                                {{ $contact->service_interest === 'diseno' ? 'bg-blue-900/30 text-blue-400' : ($contact->service_interest === 'ciberseguridad' ? 'bg-slate-800 text-slate-300' : 'bg-amber-900/30 text-amber-400') }}">
+                                {{ str_starts_with($contact->service_interest, 'diseno') ? 'bg-blue-900/30 text-blue-400' : ($contact->service_interest === 'ciberseguridad' ? 'bg-slate-800 text-slate-300' : 'bg-amber-900/30 text-amber-400') }}">
                                 {{ $contact->service_label }}
                             </span>
                         </td>

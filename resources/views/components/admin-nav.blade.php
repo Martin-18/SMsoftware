@@ -13,9 +13,9 @@
            class="{{ request()->routeIs('admin.stats') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
             Estadísticas
         </a>
-        <a href="{{ route('portfolio') }}"
-           class="{{ request()->routeIs('portfolio') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
-            Portafolio
+        <a href="{{ route('admin.demos') }}"
+           class="{{ request()->routeIs('admin.demos') ? 'text-blue-400' : 'text-slate-400 hover:text-slate-200' }} transition">
+            Demos
         </a>
     </div>
 

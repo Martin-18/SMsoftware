@@ -16,7 +16,10 @@ class ServiceController extends Controller
     {
         $services = Service::where('category', 'diseno')->latest()->get();
 
-        return view('design', compact('services'));
+        return view('design', [
+            'services' => $services,
+            'ejemplos' => config('ejemplos'),
+        ]);
     }
 
     /**

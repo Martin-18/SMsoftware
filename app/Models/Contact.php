@@ -39,6 +39,9 @@ class Contact extends Model
     {
         return match ($this->service_interest) {
             'diseno' => 'Diseño Web',
+            'diseno_basico' => 'Diseño Web: Plan Básico',
+            'diseno_intermedio' => 'Diseño Web: Plan Intermedio',
+            'diseno_premium' => 'Diseño Web: Plan Premium',
             'ciberseguridad' => 'Ciberseguridad',
             'servicios_tecnicos' => 'Servicios Técnicos',
             default => 'Otro',

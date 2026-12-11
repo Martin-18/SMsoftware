@@ -81,7 +81,8 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    // El sitio solo existe en español: no depende del APP_LOCALE del .env (en el servidor dice en).
+    'locale' => 'es',
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

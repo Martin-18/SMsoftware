@@ -13,7 +13,8 @@ test('the home page answers the frequent questions without writing on WhatsApp',
             '¿Cómo es el pago?',
         ])
         ->assertSee('Básico de 2 a 3 días')
-        ->assertSee('la compra del dominio y el primer mes de hosting')
+        ->assertSee('el dominio y el primer mes de hosting')
+        ->assertSee('lo registramos y administramos nosotros')
         ->assertSee('Plan Mensual de $150.000')
         ->assertSee('los cambios grandes se cotizan aparte')
         ->assertSee('100 % de forma remota')
@@ -33,12 +34,12 @@ test('each frequent question opens on click as a native disclosure', function ()
 
 test('the design plans say the price covers the domain and the first month of hosting', function () {
     $this->get(route('design'))
-        ->assertSee('Compra del dominio y primer mes de hosting')
+        ->assertSee('Primer mes de hosting')
         ->assertDontSee('Pago inicial de dominio y hosting');
 });
 
-test('each portfolio card shows its demo number in order', function () {
+test('each demo card shows its number in order', function () {
     $this->withSession(['admin_logged_in' => true])
-        ->get(route('portfolio'))
+        ->get(route('admin.demos'))
         ->assertSeeInOrder(array_map(fn (int $n) => "Demo {$n}", range(1, 9)));
 });

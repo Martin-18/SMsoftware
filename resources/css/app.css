@@ -10,153 +10,78 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Scroll Animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+/* Fichas del motor de Scroll Craft (solo se carga en el Inicio): mismos colores, letra y
+   tamaño de texto que el resto del sitio, para que el cuerpo de la página no cambie. */
+:root {
+    --sc-canvas: #020617;
+    --sc-surface: #0f172a;
+    --sc-ink: #e2e8f0;
+    --sc-ink-soft: #94a3b8;
+    --sc-accent: #60a5fa;
+    --sc-accent-ink: #020617;
+    --sc-font-display: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --sc-font-text: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --sc-t-base: 1rem;
+    --sc-leading-body: 1.5;
+    --sc-track-normal: normal;
+    --curva-salida: cubic-bezier(0.23, 1, 0.32, 1);
+    --curva-cajon: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-@keyframes fadeInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes fadeInRight {
-    from {
-        opacity: 0;
-        transform: translateX(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes scaleIn {
-    from {
-        opacity: 0;
-        transform: scale(0.9);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.js .animate-on-scroll {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.js .animate-on-scroll.visible {
+/* Sin JavaScript, lo que el motor haría aparecer se ve desde el principio */
+html:not(.js) [data-sc-in],
+html:not(.js) [data-sc-stagger] > *,
+html:not(.js) [data-sc-cue] {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
-.animate-on-scroll.from-left {
-    transform: translateX(-30px);
+/* Botones y tarjetas se hunden un poco al tocarlos (los enlaces dentro del texto no, porque
+   las transformaciones no aplican a elementos en línea) */
+@layer components {
+    :where(a, button):active:not(:disabled) {
+        scale: 0.97;
+    }
 }
 
-.animate-on-scroll.from-left.visible {
-    transform: translateX(0);
+/* Tarjetas que suben un poco solo con mouse: en celular se quedaban levantadas después de tocarlas */
+.card-hover-effect {
+    transition: transform 0.3s var(--curva-salida), border-color 0.2s ease, box-shadow 0.3s ease;
 }
 
-.animate-on-scroll.from-right {
-    transform: translateX(30px);
+@media (hover: hover) and (pointer: fine) {
+    .card-hover-effect:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
 }
 
-.animate-on-scroll.from-right.visible {
-    transform: translateX(0);
+/* Menú de celular y tablet: se despliega como un cajón corto */
+.menu-cajon {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 260ms var(--curva-cajon), visibility 260ms;
 }
 
-.animate-on-scroll.scale {
-    transform: scale(0.9);
+.menu-cajon.abierto {
+    grid-template-rows: 1fr;
+    visibility: visible;
 }
 
-.animate-on-scroll.scale.visible {
-    transform: scale(1);
-}
-
-/* Stagger delays */
-.animate-on-scroll.delay-100 { transition-delay: 0.1s; }
-.animate-on-scroll.delay-200 { transition-delay: 0.2s; }
-.animate-on-scroll.delay-300 { transition-delay: 0.3s; }
-.animate-on-scroll.delay-400 { transition-delay: 0.4s; }
-.animate-on-scroll.delay-500 { transition-delay: 0.5s; }
-
-/* Button hover effects */
-.btn-hover-effect {
-    position: relative;
+.menu-cajon > div {
     overflow: hidden;
 }
 
-.btn-hover-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: left 0.5s;
+.menu-linea {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 200ms var(--curva-salida), opacity 150ms ease;
 }
 
-.btn-hover-effect:hover::before {
-    left: 100%;
-}
-
-/* Card hover effects */
-.card-hover-effect {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-hover-effect:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-}
-
-/* Pulse animation for important elements */
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.05);
-    }
-}
-
-.pulse-animation {
-    animation: pulse 2s infinite;
-}
-
-/* Loading spinner */
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.spinner {
-    border: 3px solid rgba(0, 0, 0, 0.1);
-    border-left-color: currentColor;
-    border-radius: 50%;
-    width: 24px;
-    height: 24px;
-    animation: spin 1s linear infinite;
-}
+[aria-expanded="true"] .menu-linea-1 { transform: translateY(6px) rotate(45deg); }
+[aria-expanded="true"] .menu-linea-2 { opacity: 0; }
+[aria-expanded="true"] .menu-linea-3 { transform: translateY(-6px) rotate(-45deg); }
 
 /* Preguntas frecuentes: details nativo, flecha junto a la pregunta y apertura animada (si el navegador la soporta) */
 .faq > summary {
@@ -204,22 +129,68 @@
     }
 }
 
-/* Quien pide menos movimiento ve todo quieto y visible */
-@media (prefers-reduced-motion: reduce) {
-    .js .animate-on-scroll,
-    .js .animate-on-scroll.visible {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .card-hover-effect:hover {
-        transform: none;
-    }
-
-    .btn-hover-effect::before,
-    .pulse-animation {
-        display: none;
-        animation: none;
-    }
+/* ═══ Inicio: "Tu página se arma sola" ═════════════════════════════════════
+   La pantalla se queda quieta; según el avance del scroll (paso 1 a 4) las piezas de una
+   página de ejemplo aparecen dentro del celular. Son transiciones, no animaciones fijas:
+   si la persona sube, cada pieza se devuelve desde donde va. */
+.arma [data-sc-stage] {
+    background: radial-gradient(60% 50% at 72% 55%, rgb(37 99 235 / 0.16), transparent 70%), #020617;
 }
+
+/* La lista de pasos */
+.arma .pasos li { opacity: 0.38; transition: opacity 300ms ease; }
+.arma .pasos li.activo,
+.arma .pasos li.hecho { opacity: 1; }
+.arma .pasos .num { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
+.arma .pasos li.activo .num { background: #2563eb; border-color: #2563eb; color: #fff; }
+.arma .pasos li.hecho .num { background: #1e293b; border-color: #3b82f6; color: #93c5fd; }
+.arma .riel-linea { position: absolute; left: 1.05rem; top: 1.25rem; bottom: 1.25rem; width: 2px; background: #1e293b; }
+.arma .relleno-linea { position: absolute; inset: 0; background: #3b82f6; transform-origin: top; transform: scaleY(0); }
+
+/* En celular solo se ve el paso del momento */
+@media (max-width: 767px) {
+    .arma .pasos ol { display: grid; padding-right: 4.5rem; }
+    .arma .pasos li { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); transition: opacity 280ms ease, transform 380ms var(--curva-salida); }
+    .arma .pasos li.hecho { opacity: 0; transform: translateY(-8px); }
+    .arma .pasos li.activo { opacity: 1; transform: none; }
+    .arma .riel-linea { display: none; }
+}
+
+/* El celular donde se arma la página */
+.arma .telefono { --alto-telefono: min(50svh, 27rem); height: var(--alto-telefono); width: calc(var(--alto-telefono) * 0.5); }
+@media (min-width: 768px) { .arma .telefono { --alto-telefono: min(62svh, 36rem); } }
+@media (min-width: 1024px) { .arma .telefono { --alto-telefono: min(70svh, 40rem); } }
+.arma .pantalla { container-type: inline-size; }
+.arma .esq { background: #e2e8f0; border-radius: 0.4rem; transition: opacity 300ms ease; }
+.arma .pieza { opacity: 0; transform: translateY(6px); transition: opacity 420ms var(--curva-salida), transform 420ms var(--curva-salida); transition-delay: var(--d, 0ms); }
+.arma .revela { clip-path: inset(100% 0 0 0); transition: clip-path 650ms cubic-bezier(0.77, 0, 0.175, 1); transition-delay: var(--d, 0ms); }
+.arma .p1 [data-en="1"], .arma .p2 [data-en="2"], .arma .p3 [data-en="3"], .arma .p4 [data-en="4"] { opacity: 1; transform: none; clip-path: inset(0); }
+.arma .p1 .esq[data-hasta="1"], .arma .p2 .esq[data-hasta="2"], .arma .p3 .esq[data-hasta="3"], .arma .p4 .esq[data-hasta="4"] { opacity: 0; }
+/* La burbuja de WhatsApp del paso 1 se va cuando llegan las fotos */
+.arma .p2 .burbuja { opacity: 0; transform: translateY(-6px) scale(0.98); }
+/* El botón de WhatsApp de la página se enciende al publicarla */
+.arma .m-wa { background: #e2e8f0; color: transparent; transition: background-color 400ms ease, color 300ms ease; }
+.arma .p4 .m-wa { background: #15803d; color: #fff; }
+.arma .sello { opacity: 0; transform: scale(0.92) rotate(-6deg); transition: opacity 300ms ease, transform 450ms cubic-bezier(0.34, 1.4, 0.64, 1); }
+.arma .p4 .sello { opacity: 1; transform: rotate(-6deg); }
+
+/* Sin animación: una sola pantalla con la página terminada y los 4 pasos */
+.arma.quieta [data-sc-stage] { position: relative; height: auto; padding-block: 5rem; }
+.arma.quieta .pasos ol { display: block; padding-right: 0; }
+.arma.quieta .pasos li { opacity: 1; transform: none; grid-area: auto; }
+.arma.quieta .burbuja { display: none; }
+.arma.quieta *,
+.arma.quieta *::before { transition: none !important; }
+
+/* Sin JavaScript: la página de muestra se ve terminada y los cuatro pasos quietos */
+html:not(.js) .arma [data-sc-stage] { position: relative; height: auto; padding-block: 5rem; }
+html:not(.js) .arma .pieza,
+html:not(.js) .arma .revela { opacity: 1; transform: none; clip-path: none; }
+html:not(.js) .arma .esq { opacity: 0; }
+html:not(.js) .arma .m-wa { background: #15803d; color: #fff; }
+html:not(.js) .arma .sello { opacity: 1; transform: rotate(-6deg); }
+html:not(.js) .arma .burbuja { display: none; }
+html:not(.js) .arma .pasos ol { display: block; padding-right: 0; }
+html:not(.js) .arma .pasos li { opacity: 1; transform: none; grid-area: auto; }
+.arma.quieta [data-contador-paso],
+html:not(.js) .arma [data-contador-paso] { display: none; }

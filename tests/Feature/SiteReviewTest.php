@@ -84,11 +84,11 @@ test('the home page shows the three plan prices and the monthly fee', function (
 
 test('the home page shows the example pages as proof of work', function () {
     $this->get(route('home'))
-        ->assertSee('images/ejemplos/ejemplo-glamping-movil.webp', false)
-        ->assertSee('images/ejemplos/ejemplo-spa-movil.webp', false);
+        ->assertSee('images/ejemplos/bruma-del-cocora-movil.webp', false)
+        ->assertSee('images/ejemplos/casa-salvia-movil.webp', false);
 
-    expect(public_path('images/ejemplos/ejemplo-glamping-movil.webp'))->toBeFile()
-        ->and(public_path('images/ejemplos/ejemplo-spa-movil.webp'))->toBeFile();
+    expect(public_path('images/ejemplos/bruma-del-cocora-movil.webp'))->toBeFile()
+        ->and(public_path('images/ejemplos/casa-salvia-movil.webp'))->toBeFile();
 });
 
 test('the design page has its questions and a closing WhatsApp call', function () {

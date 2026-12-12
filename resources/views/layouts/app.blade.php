@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es" class="motion-safe:scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +21,8 @@
     <x-structured-data />
     @stack('structured-data')
 
+    {{-- Estilos que deben quedar por debajo de app.css (el motor de Scroll Craft del Inicio) --}}
+    @stack('estilos-previos')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
 </head>
@@ -35,29 +37,6 @@
 
     {{-- ─── Footer ─────────────────────────────────────────────────────────── --}}
     <x-footer />
-
-    {{-- Scroll animations --}}
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.animate-on-scroll').forEach(el => {
-                observer.observe(el);
-            });
-        });
-    </script>
 
     {{-- WhatsApp Widget --}}
     <x-whatsapp-widget />

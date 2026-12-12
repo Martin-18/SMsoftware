@@ -13,7 +13,7 @@
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">1. Quiénes somos</h2>
             <p><strong class="text-white">SMsoftware</strong> (nombre comercial en proceso de registro) ofrece diseño de páginas web y soporte técnico, con domicilio en Armenia, Quindío, Colombia.</p>
-            <p>Correo: <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 hover:underline">{{ config('mail.from.address') }}</a> · WhatsApp: +57 310 534 1232</p>
+            <p>Correo: <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">{{ config('mail.from.address') }}</a> · WhatsApp: +57 310 534 1232</p>
         </section>
 
         <section class="space-y-3">
@@ -92,7 +92,7 @@
 
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">11. Datos personales</h2>
-            <p>Tratamos tus datos según nuestra <a href="{{ route('privacy') }}" class="text-blue-400 hover:underline">Política de tratamiento de datos</a>. En las páginas que alojamos para ti, tú eres el responsable de los datos que llegan por sus formularios y nosotros los tratamos solo para prestarte el servicio.</p>
+            <p>Tratamos tus datos según nuestra <a href="{{ route('privacy') }}" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">Política de tratamiento de datos</a>. En las páginas que alojamos para ti, tú eres el responsable de los datos que llegan por sus formularios y nosotros los tratamos solo para prestarte el servicio.</p>
         </section>
 
         <section class="space-y-3">

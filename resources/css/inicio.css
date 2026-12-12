@@ -1,0 +1,7 @@
+/*
+| Motor de Scroll Craft (solo para el Inicio).
+| Este archivo se carga ANTES que app.css, así la capa "motor" queda por debajo de las capas de
+| Tailwind: el diseño del sitio siempre le gana al motor. El motor no se edita; sus fichas
+| (--sc-*) se ajustan en app.css.
+*/
+@import "./motor/scrollcraft.css" layer(motor);

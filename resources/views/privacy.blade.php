@@ -13,7 +13,7 @@
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">1. Responsable del tratamiento</h2>
             <p><strong class="text-white">SMsoftware</strong>, nombre comercial en proceso de registro, con domicilio en Armenia, Quindío, Colombia.</p>
-            <p>Correo: <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 hover:underline">{{ config('mail.from.address') }}</a> · WhatsApp: +57 310 534 1232</p>
+            <p>Correo: <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">{{ config('mail.from.address') }}</a> · WhatsApp: +57 310 534 1232</p>
         </section>
 
         <section class="space-y-3">
@@ -47,7 +47,7 @@
 
         <section class="space-y-3">
             <h2 class="text-xl font-semibold text-white">5. Cómo ejercerlos</h2>
-            <p>Escríbenos a <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 hover:underline">{{ config('mail.from.address') }}</a> indicando tu nombre y lo que solicitas. Respondemos las consultas en un máximo de 10 días hábiles, prorrogables por 5 días hábiles, y los reclamos en un máximo de 15 días hábiles, prorrogables por 8 días hábiles, como establece la ley. Si necesitamos la prórroga, te avisamos antes del vencimiento y te explicamos el motivo.</p>
+            <p>Escríbenos a <a href="mailto:{{ config('mail.from.address') }}" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">{{ config('mail.from.address') }}</a> indicando tu nombre y lo que solicitas. Respondemos las consultas en un máximo de 10 días hábiles, prorrogables por 5 días hábiles, y los reclamos en un máximo de 15 días hábiles, prorrogables por 8 días hábiles, como establece la ley. Si necesitamos la prórroga, te avisamos antes del vencimiento y te explicamos el motivo.</p>
         </section>
 
         <section class="space-y-3">
@@ -61,7 +61,7 @@
             <p>En las páginas web que diseñamos y alojamos para nuestros clientes, cada cliente es el responsable de los datos que llegan por los formularios de su página. SMsoftware actúa como encargado: tratamos esos datos solo por cuenta del cliente y para prestarle el servicio, y los borramos 30 días después de que termina el servicio. Si dejaste tus datos en la página de uno de nuestros clientes, ejerce tus derechos directamente ante ese negocio.</p>
         </section>
 
-        <p>Las condiciones de nuestros servicios están en los <a href="{{ route('terms') }}" class="text-blue-400 hover:underline">Términos del servicio</a>.</p>
+        <p>Las condiciones de nuestros servicios están en los <a href="{{ route('terms') }}" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">Términos del servicio</a>.</p>
 
         <p class="text-sm text-slate-400">Vigente desde el 2 de diciembre de 2026. Última actualización: 10 de diciembre de 2026.</p>
     </div>
